@@ -1,16 +1,35 @@
 /* =========================================================
    Groupe Savoir Plus — ONG
-   Interactions, converties depuis Accueil.dc.html (Claude Design)
-   Aucune dépendance externe.
+   Interactions du site. Aucune dépendance externe.
+
+   Les sections suivent l'ordre du sommaire ci-dessous :
+
+    1. Configuration générale
+    2. Navigation et menu mobile
+    3. Animations
+    4. Carrousels
+    5. Formulaires
+    6. Filtres
+    7. Autres interactions
+
+   Chaque bloc est une fonction auto-exécutée qui sort immédiatement si son
+   marqueur n'existe pas dans la page : le même fichier sert donc les 7 pages.
+   La page don a son propre script, assets/kkiapay.js.
    ========================================================= */
 (function () {
   'use strict';
 
+  /* =========================================================
+     1. CONFIGURATION GÉNÉRALE
+     ========================================================= */
+
+  /* Respecte le réglage système « réduire les animations ». Cette variable est
+     lue par les blocs de la section 3. */
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Année courante ---------- */
-  var yearEl = document.querySelector('[data-year]');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  /* =========================================================
+     2. NAVIGATION ET MENU MOBILE
+     ========================================================= */
 
   /* ---------- Menu mobile ---------- */
   (function burger() {
@@ -32,12 +51,13 @@
       if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
     });
 
+    // Repasser en navigation large doit refermer le panneau mobile.
     window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) {
       if (e.matches) setOpen(false);
     });
   })();
 
-  /* ---------- Navigation active au scroll ---------- */
+  /* ---------- Lien de navigation actif au défilement ---------- */
   (function activeSection() {
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav__link[href^="#"]'));
     if (!links.length || !('IntersectionObserver' in window)) return;
@@ -61,7 +81,11 @@
     sections.forEach(function (s) { io.observe(s); });
   })();
 
-  /* ---------- Révélation au scroll ---------- */
+  /* =========================================================
+     3. ANIMATIONS
+     ========================================================= */
+
+  /* ---------- Révélation au défilement ---------- */
   (function reveal() {
     var items = document.querySelectorAll('.reveal');
     if (!items.length) return;
@@ -83,32 +107,7 @@
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   })();
 
-  /* ---------- Duplication des rails défilants ----------
-     L'animation translate de -50% suppose que la piste contient
-     exactement deux fois le même contenu. On clone donc les
-     éléments d'origine dans le conteneur miroir, masqué aux
-     lecteurs d'écran.                                             */
-  (function marquee() {
-    var slots = document.querySelectorAll('[data-news-clone], [data-partners-clone]');
-    Array.prototype.forEach.call(slots, function (slot) {
-      var track = slot.parentElement;
-      if (!track) return;
-      Array.prototype.slice.call(track.children).forEach(function (child) {
-        if (child === slot) return;
-        var copy = child.cloneNode(true);
-        // Les copies ne doivent pas être atteignables au clavier :
-        // ce serait un doublon invisible dans l'ordre de tabulation.
-        copy.setAttribute('aria-hidden', 'true');
-        Array.prototype.forEach.call(copy.querySelectorAll('a, button, input'), function (f) {
-          f.setAttribute('tabindex', '-1');
-        });
-        if (copy.tagName === 'A') copy.setAttribute('tabindex', '-1');
-        slot.appendChild(copy);
-      });
-    });
-  })();
-
-  /* ---------- Effet de bascule sur les tuiles Activités ----------
+  /* ---------- Effet de bascule sur les vignettes Activités ----------
      Réservé au pointeur fin (souris). Sur écran tactile, la bascule
      resterait figée après le tap, faute d'événement de sortie.      */
   (function tilt() {
@@ -138,6 +137,74 @@
       });
     });
   })();
+
+  /* ---------- Bandeau chiffré : décompte à l'apparition ----------
+     Les chiffres montent de 0 à leur valeur quand le bloc entre dans
+     l'écran. Sans IntersectionObserver, ils restent affichés tels quels. */
+  (function compteurs() {
+    var nums = document.querySelectorAll('[data-count]');
+    if (!nums.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        anime(e.target);
+      });
+    }, { threshold: 0.4 });
+
+    Array.prototype.forEach.call(nums, function (n) { io.observe(n); });
+
+    function anime(el) {
+      var cible = Number(el.getAttribute('data-count')) || 0;
+      var prefixe = el.getAttribute('data-prefix') || '';
+      var debut = null;
+      var duree = 1200;
+
+      function pas(t) {
+        if (debut === null) debut = t;
+        var p = Math.min((t - debut) / duree, 1);
+        // Décélération : rapide au début, doux à l'arrivée.
+        var val = Math.round(cible * (1 - Math.pow(1 - p, 3)));
+        el.textContent = prefixe + val;
+        if (p < 1) requestAnimationFrame(pas);
+      }
+      requestAnimationFrame(pas);
+    }
+  })();
+
+  /* =========================================================
+     4. CARROUSELS
+     ========================================================= */
+
+  /* ---------- Duplication des rails défilants ----------
+     L'animation translate de -50% suppose que la piste contient
+     exactement deux fois le même contenu. On clone donc les
+     éléments d'origine dans le conteneur miroir, masqué aux
+     lecteurs d'écran.                                             */
+  (function marquee() {
+    var slots = document.querySelectorAll('[data-news-clone], [data-partners-clone]');
+    Array.prototype.forEach.call(slots, function (slot) {
+      var track = slot.parentElement;
+      if (!track) return;
+      Array.prototype.slice.call(track.children).forEach(function (child) {
+        if (child === slot) return;
+        var copy = child.cloneNode(true);
+        // Les copies ne doivent pas être atteignables au clavier :
+        // ce serait un doublon invisible dans l'ordre de tabulation.
+        copy.setAttribute('aria-hidden', 'true');
+        Array.prototype.forEach.call(copy.querySelectorAll('a, button, input'), function (f) {
+          f.setAttribute('tabindex', '-1');
+        });
+        if (copy.tagName === 'A') copy.setAttribute('tabindex', '-1');
+        slot.appendChild(copy);
+      });
+    });
+  })();
+
+  /* =========================================================
+     5. FORMULAIRES
+     ========================================================= */
 
   /* ---------- Formulaire de contact (démonstration) ---------- */
   (function form() {
@@ -176,6 +243,10 @@
     }
   })();
 
+  /* =========================================================
+     6. FILTRES
+     ========================================================= */
+
   /* ---------- Page activités : filtres par catégorie ---------- */
   (function activityFilters() {
     var buttons = document.querySelectorAll('[data-filter]');
@@ -202,43 +273,14 @@
     });
   })();
 
-  /* ---------- Bandeau chiffré : décompte à l'apparition ----------
-     Les chiffres montent de 0 à leur valeur quand le bloc entre dans
-     l'écran. Sans IntersectionObserver, ils restent affichés tels quels. */
-  (function compteurs() {
-    var nums = document.querySelectorAll('[data-count]');
-    if (!nums.length || !('IntersectionObserver' in window)) return;
+  /* =========================================================
+     7. AUTRES INTERACTIONS
+     ========================================================= */
 
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        anime(e.target);
-      });
-    }, { threshold: 0.4 });
-
-    Array.prototype.forEach.call(nums, function (n) { io.observe(n); });
-
-    function anime(el) {
-      var cible = Number(el.getAttribute('data-count')) || 0;
-      var prefixe = el.getAttribute('data-prefix') || '';
-      var debut = null;
-      var duree = 1200;
-
-      function pas(t) {
-        if (debut === null) debut = t;
-        var p = Math.min((t - debut) / duree, 1);
-        // Décélération : rapide au début, doux à l'arrivée.
-        var val = Math.round(cible * (1 - Math.pow(1 - p, 3)));
-        el.textContent = prefixe + val;
-        if (p < 1) requestAnimationFrame(pas);
-      }
-      requestAnimationFrame(pas);
-    }
+  /* ---------- Année courante dans le pied de page ---------- */
+  (function anneeCourante() {
+    var yearEl = document.querySelector('[data-year]');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   })();
-
-  /* La page don est gérée par assets/kkiapay.js (widget de paiement). */
 
 })();

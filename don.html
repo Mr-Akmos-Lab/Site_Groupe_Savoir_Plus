@@ -25,6 +25,7 @@
 
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
+<!-- ===================== BARRE SUPÉRIEURE ===================== -->
 <div class="topbar">
   <div class="shell topbar__inner">
     <div class="topbar__left">
@@ -39,14 +40,16 @@
   </div>
 </div>
 
+<!-- ===================== EN-TÊTE ===================== -->
 <header class="site-header">
   <div class="shell site-header__bar">
     <a class="brand" href="index.html" aria-label="Groupe Savoir Plus, accueil">
-      <img src="assets/logo.png" alt="Groupe Savoir Plus" width="180" height="52">
+      <img src="assets/logo.png" alt="Groupe Savoir Plus" width="84" height="52">
     </a>
 
     <nav class="nav" aria-label="Navigation principale">
       <a class="nav__link" href="index.html#accueil">Accueil</a>
+      <a class="nav__link" href="index.html#apropos">À propos</a>
       <a class="nav__link" href="index.html#services">Services</a>
       <a class="nav__link" href="activites.html">Activités</a>
       <a class="nav__link" href="index.html#actualites">Actualités</a>
@@ -64,6 +67,7 @@
   <div class="mobile-nav" id="menu-mobile" hidden>
     <div class="shell mobile-nav__inner">
       <a class="mobile-nav__link" href="index.html#accueil">Accueil</a>
+      <a class="mobile-nav__link" href="index.html#apropos">À propos</a>
       <a class="mobile-nav__link" href="index.html#services">Services</a>
       <a class="mobile-nav__link" href="activites.html">Activités</a>
       <a class="mobile-nav__link" href="index.html#actualites">Actualités</a>
@@ -76,6 +80,7 @@
 
 <main id="contenu">
 
+<!-- ===================== BANNIÈRE DE PAGE ===================== -->
 <section class="page-banner">
   <img class="page-banner__img" src="assets/accueil-hero.jpg" alt="" loading="eager" decoding="async">
   <span class="page-banner__scrim" aria-hidden="true"></span>
@@ -93,8 +98,10 @@
   </div>
 </section>
 
+<!-- ===================== FORMULAIRE DE DON ===================== -->
 <section class="don" id="don-form">
 
+  <!-- Photo d'illustration -->
   <div class="don__strip reveal">
     <img src="assets/don-actions.jpg" alt="Actions de terrain financées par les dons" loading="lazy" decoding="async">
     <span class="don__strip-scrim" aria-hidden="true"></span>
@@ -106,6 +113,8 @@
 
   <div class="don__grid">
 
+    <!-- Colonne principale : pourquoi donner, puis choix du montant.
+         Les boutons data-amount sont lus par assets/kkiapay.js. -->
     <div class="don__main">
 
       <div class="don-card">
@@ -148,6 +157,7 @@
 
     </div>
 
+    <!-- Colonne latérale : faits clés et partage -->
     <div class="don__aside">
 
       <div class="don-card don-card--sm">
@@ -174,12 +184,13 @@
 </section>
 </main>
 
+<!-- ===================== PIED DE PAGE ===================== -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__grid">
 
       <div class="site-footer__brand">
-        <span class="site-footer__plate"><img src="assets/logo.png" alt="Groupe Savoir Plus" width="172" height="50"></span>
+        <span class="site-footer__plate"><img src="assets/logo.png" alt="Groupe Savoir Plus" width="80" height="50"></span>
         <p class="site-footer__baseline">ONG au service du savoir, de la jeunesse et du développement durable.</p>
         <div class="site-footer__motto">« Le savoir, c'est le pouvoir »</div>
         <div class="social">
@@ -232,10 +243,12 @@
   </div>
 </footer>
 
+<!-- ===================== BOUTON WHATSAPP FLOTTANT ===================== -->
 <a class="wa-float" href="https://wa.me/2290167867635" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
   <span aria-hidden="true">✆</span>
 </a>
 
+<!-- ===================== SCRIPTS ===================== -->
 <script src="assets/app.js" defer></script>
 
 <!-- Paiement : widget KkiaPay. La configuration (clé publique, sandbox)
