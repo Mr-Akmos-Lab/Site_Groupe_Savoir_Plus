@@ -345,7 +345,9 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
   margin: 0 0 22px;
   letter-spacing: -.01em;
 }
-.hero__title em { font-style: italic; color: var(--gold); }
+/* font-style: normal annule l'italique que le navigateur applique par défaut
+   à <em>. On ne garde que la couleur, comme sur .h-section em. */
+.hero__title em { font-style: normal; color: var(--gold); }
 
 .hero__lead {
   color: #cdd3e6;
@@ -973,7 +975,7 @@ textarea.field { resize: vertical; }
 
 .site-footer__legal {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
   padding: 22px 0 26px;
@@ -1048,7 +1050,7 @@ textarea.field { resize: vertical; }
   margin: 0 0 14px;
   letter-spacing: -.01em;
 }
-.page-banner__title em { font-style: italic; color: var(--gold); }
+.page-banner__title em { font-style: normal; color: var(--gold); }
 .page-banner__intro {
   color: #cdd3e6;
   font-size: clamp(16px, 1.5vw, 19px);
@@ -1409,24 +1411,30 @@ textarea.field { resize: vertical; }
 
 .pay__secure { color: var(--muted-2); font-size: 13px; margin-top: 12px; }
 
-.pay__logos { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+.pay__logos { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
 .pay__logo {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 34px;
+  width: 56px;
+  height: 36px;
+  padding: 5px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: .5px;
+  /* Fond blanc : les trois logos sont fournis sur fond transparent. */
+  background: #fff;
 }
-.pay__logo--mtn { background: #ffcb05; color: #1a1a1a; }
-.pay__logo--moov { background: #0a3d91; color: #fff; text-transform: lowercase; font-size: 15px; }
-.pay__logo--visa { background: #1a1f71; color: #fff; font-style: italic; font-size: 16px; }
+/* Les trois fichiers ont des rapports largeur/hauteur différents. Les
+   contraindre en hauteur ET en largeur, sans dimension imposée, les met à
+   l'échelle sans jamais les déformer : la rangée reste alignée. */
+.pay__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+}
 
 .facts { display: flex; flex-direction: column; }
 .fact {
@@ -1531,6 +1539,11 @@ textarea.field { resize: vertical; }
   .wa-float span { font-size: 26px; }
 
   .acts__grid { grid-template-columns: 1fr; }
+  /* Les libellés des domaines sont longs (« Valorisation & diffusion ») :
+     sans cet ajustement les 5 filtres tiennent sur 4 lignes et repoussent
+     les activités hors de l'écran. */
+  .filters { gap: 8px; margin-bottom: 28px; }
+  .filter { font-size: 13px; padding: 9px 14px; }
   .don__strip { aspect-ratio: 16 / 9; }
   .don__badges { left: 14px; top: 14px; right: 14px; }
   .pay__cta { width: 100%; }
@@ -1542,6 +1555,7 @@ textarea.field { resize: vertical; }
 @media (max-width: 560px) {
   .impact__grid { grid-template-columns: 1fr; }
   .impact { padding: 28px 22px; }
+  .filter { font-size: 12.5px; padding: 8px 12px; }
 }
 
 /* ---------- Très petit mobile — 380px ---------- */
