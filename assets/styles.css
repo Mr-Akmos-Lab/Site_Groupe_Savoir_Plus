@@ -364,10 +364,10 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 
 /* ---------- À propos de l'ONG ---------- */
 .apropos {
-  padding: 52px 0 56px;
+  padding: 40px 0 20px;
   background:
     radial-gradient(760px 300px at 90% -12%, rgba(224, 169, 46, .09), transparent 60%),
-    var(--cream);
+    var(--cream-2);
 }
 .apropos__head { max-width: 760px; margin: 0 auto 40px; text-align: center; }
 .apropos__head .hand { font-size: 24px; line-height: 1; margin-bottom: 2px; }
@@ -478,7 +478,7 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 
 
 /* ---------- Services ---------- */
-.services { background: var(--cream); padding: 88px var(--gutter) 70px; }
+.services { background: var(--cream); padding: 10px var(--gutter) 70px; }
 .services__intro { max-width: 760px; margin: 0 auto; text-align: center; }
 .services__intro .hand { font-size: 24px; margin-bottom: 4px; }
 .services__intro .h-section { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; margin: 6px 0 16px; }
@@ -556,7 +556,7 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 /* ---------- Activités (bento) ---------- */
 .activites {
   background: var(--cream-2);
-  padding: 84px var(--gutter);
+  padding: 30px var(--gutter);
   border-top: 1px solid var(--line);
 }
 .activites .section-head { max-width: var(--content); margin: 0 auto 42px; }
@@ -620,7 +620,7 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 
 
 /* ---------- Actualités LinkedIn ---------- */
-.news { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); padding: 88px 0; }
+.news { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); padding: 40px 0; }
 .news .section-head { max-width: var(--content); margin: 0 auto 40px; padding: 0 var(--gutter); }
 .news__eyebrow {
   display: inline-flex;
@@ -699,7 +699,7 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 
 
 /* ---------- Partenaires ---------- */
-.partners { background: var(--cream); padding: 74px var(--gutter); }
+.partners { background: var(--cream); padding: 40px var(--gutter); }
 .partners__head { text-align: center; margin-bottom: 38px; }
 .partners__head .hand { font-size: 22px; }
 .partners__head .h-section { font-size: clamp(26px, 3.4vw, 42px); margin: 4px 0 0; }
@@ -750,10 +750,10 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 .partners__cta { text-align: center; margin-top: 34px; }
 
 
-/* ---------- Recrutement ---------- */
+/* ---------- Nous rejoindre ---------- */
 .jobs {
   background: var(--cream-2);
-  padding: 84px var(--gutter);
+  padding: 40px var(--gutter);
   border-top: 1px solid var(--line);
 }
 .jobs__head { max-width: var(--content); margin: 0 auto 44px; text-align: center; }
@@ -852,7 +852,7 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 /* =========================================================
    8. FORMULAIRE DE CONTACT
    ========================================================= */
-.contact { background: var(--navy-deep); padding: 84px var(--gutter); }
+.contact { background: var(--navy-deep); padding: 40px var(--gutter); }
 .contact__head { max-width: 760px; margin: 0 auto 44px; text-align: center; }
 .contact__head .hand { font-size: 22px; color: var(--gold); }
 .contact__grid {
@@ -930,7 +930,7 @@ textarea.field { resize: vertical; }
 
 /* ---------- Pied de page ---------- */
 .site-footer { background: var(--navy-darkest); color: #aab2cc; }
-.site-footer__inner { max-width: var(--shell); margin: 0 auto; padding: 70px var(--gutter) 0; }
+.site-footer__inner { max-width: var(--shell); margin: 0 auto; padding: 30px var(--gutter) 0; }
 .site-footer__grid {
   display: grid;
   grid-template-columns: 1.7fr 1fr 1fr 1.1fr;
