@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accompagnement &amp; mentorat — Groupe Savoir Plus</title>
-<meta name="description" content="Un appui de proximité aux étudiants, aux jeunes chercheurs et aux porteurs d’initiatives.">
+<title>Valorisation &amp; diffusion — Groupe Savoir Plus</title>
+<meta name="description" content="Faire circuler les résultats de la recherche jusqu’à celles et ceux qui peuvent s’en servir : producteurs, décideurs, étudiants, grand public.">
 <meta name="theme-color" content="#172248">
 <link rel="icon" href="assets/logo.png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Accompagnement &amp; mentorat — Groupe Savoir Plus">
-<meta property="og:description" content="Un appui de proximité aux étudiants, aux jeunes chercheurs et aux porteurs d’initiatives.">
+<meta property="og:title" content="Valorisation &amp; diffusion — Groupe Savoir Plus">
+<meta property="og:description" content="Faire circuler les résultats de la recherche jusqu’à celles et ceux qui peuvent s’en servir : producteurs, décideurs, étudiants, grand public.">
 <meta property="og:locale" content="fr_BJ">
 <meta property="og:image" content="assets/logo.png">
 
@@ -29,7 +29,7 @@
 <div class="topbar">
   <div class="shell topbar__inner">
     <div class="topbar__left">
-      <a href="mailto:gsavoirplus2024@gmail.com"><span aria-hidden="true">✉</span> gsavoirplus2024@gmail.com</a>
+      <a href="mailto:gsavoirplus2024@gmail.com"><span aria-hidden="true">✉</span> <span class="topbar__mail">gsavoirplus2024@gmail.com</span></a>
     </div>
     <div class="topbar__motto">« Le savoir, au service du développement »</div>
     <div class="topbar__social">
@@ -49,7 +49,7 @@
     <nav class="nav" aria-label="Navigation principale">
       <a class="nav__link" href="index.html#accueil">Accueil</a>
       <a class="nav__link" href="index.html#apropos">À propos</a>
-      <a class="nav__link is-current" href="index.html#services" aria-current="page">Domaines</a>
+      <a class="nav__link is-current" href="domaine-recherche-terrain.html" aria-current="page">Domaines</a>
       <a class="nav__link" href="activites.html">Activités</a>
       <a class="nav__link" href="index.html#actualites">Actualités</a>
       <a class="nav__link" href="index.html#recrutement">Rejoindre</a>
@@ -57,17 +57,43 @@
     </nav>
 
     <div class="header-cta">
+      <button class="recherche-btn" type="button" aria-label="Rechercher sur le site"
+              aria-expanded="false" aria-controls="recherche" data-recherche-ouvrir>
+        <span class="recherche-btn__loupe" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </span>
+        <span class="recherche-btn__mot">Recherche</span>
+      </button>
       <a class="btn btn--gold btn--sm" href="don.html">Nous soutenir →</a>
     </div>
 
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>☰</button>
   </div>
 
+  <!-- Panneau de recherche. Le moteur est dans assets/app.js : il parcourt
+       un index de destinations écrit en dur, aucun serveur n'est nécessaire. -->
+  <div class="recherche" id="recherche" hidden>
+    <div class="shell recherche__inner">
+      <label class="sr-only" for="recherche-champ">Rechercher sur le site</label>
+      <div class="recherche__ligne">
+        <span class="recherche__ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </span>
+        <input class="recherche__champ" id="recherche-champ" type="search" autocomplete="off"
+               placeholder="Rechercher une page, un domaine, une activité…" data-recherche-champ>
+        <button class="recherche__fermer" type="button" aria-label="Fermer la recherche" data-recherche-fermer>✕</button>
+      </div>
+      <div class="recherche__resultats" role="listbox" aria-label="Résultats" data-recherche-resultats></div>
+    </div>
+  </div>
+
   <div class="mobile-nav" id="menu-mobile" hidden>
     <div class="shell mobile-nav__inner">
       <a class="mobile-nav__link" href="index.html#accueil">Accueil</a>
       <a class="mobile-nav__link" href="index.html#apropos">À propos</a>
-      <a class="mobile-nav__link" href="index.html#services" aria-current="page">Domaines</a>
+      <a class="mobile-nav__link" href="domaine-recherche-terrain.html" aria-current="page">Domaines</a>
       <a class="mobile-nav__link" href="activites.html">Activités</a>
       <a class="mobile-nav__link" href="index.html#actualites">Actualités</a>
       <a class="mobile-nav__link" href="index.html#recrutement">Rejoindre</a>
@@ -87,14 +113,14 @@
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
       <a href="index.html">Accueil</a><span aria-hidden="true">/</span>
       <a href="index.html#services">Domaines</a><span aria-hidden="true">/</span>
-      <span aria-current="page">Accompagnement &amp; mentorat</span>
+      <span aria-current="page">Valorisation &amp; diffusion</span>
     </nav>
     <div class="page-banner__kicker">
       <span class="hero__slash" aria-hidden="true"></span>
-      <span>Accompagnement</span>
+      <span>Valorisation & diffusion</span>
     </div>
-    <h1 class="page-banner__title">Accompagnement &amp; mentorat</h1>
-    <p class="page-banner__intro">Un appui de proximité aux étudiants, aux jeunes chercheurs et aux porteurs d’initiatives.</p>
+    <h1 class="page-banner__title">Valorisation &amp; diffusion</h1>
+    <p class="page-banner__intro">Faire circuler les résultats de la recherche jusqu’à celles et ceux qui peuvent s’en servir : producteurs, décideurs, étudiants, grand public.</p>
   </div>
 </section>
 
@@ -105,13 +131,13 @@
     <!-- Colonne principale : blocs de prestations -->
     <div>
     <div class="svc-block reveal">
-      <h2>Ce que nous faisons avec vous</h2>
+      <h2>Nos activités</h2>
       <div class="svc-block__rule" aria-hidden="true"></div>
       <ul class="check-list">
-        <li>Orientation dans le choix et la formulation du sujet de recherche</li>
-        <li>Appui méthodologique tout au long des travaux</li>
-        <li>Préparation aux pré-soutenances et à la présentation des résultats</li>
-        <li>Appui à la structuration et à la recherche de financement des organisations</li>
+        <li>Rendez-vous Scientifique : ateliers entre chercheurs et professionnels</li>
+        <li>Webinaires scientifiques</li>
+        <li>Sensibilisation et éducation à l’environnement</li>
+        <li>Fresque de la Désertification</li>
       </ul>
     </div>
 
@@ -121,15 +147,15 @@
       </div>
     </div>
 
-    <!-- Colonne latérale : autres services et contact -->
+    <!-- Colonne latérale : autres domaines et contact -->
     <aside class="svc-aside">
       <div class="svc-aside__box">
         <h2 class="svc-aside__title">Nos quatres domaines</h2>
         <nav class="svc-nav" aria-label="Autres services">
-          <a href="service-etudes.html"><span class="num" aria-hidden="true">01</span> Recherche &amp; études de terrain</a>
-          <a href="service-appui-conseil.html" aria-current="page"><span class="num" aria-hidden="true">02</span> Accompagnement &amp; mentorat</a>
-          <a href="service-montage.html"><span class="num" aria-hidden="true">03</span> Valorisation &amp; diffusion</a>
-          <a href="service-formation.html"><span class="num" aria-hidden="true">04</span> Formation &amp; renforcement des capacités</a>
+          <a href="domaine-recherche-terrain.html"><span class="num" aria-hidden="true">01</span> Recherche &amp; études de terrain</a>
+          <a href="domaine-accompagnement.html"><span class="num" aria-hidden="true">02</span> Accompagnement &amp; mentorat</a>
+          <a href="domaine-valorisation-diffusion.html" aria-current="page"><span class="num" aria-hidden="true">03</span> Valorisation &amp; diffusion</a>
+          <a href="domaine-formation.html"><span class="num" aria-hidden="true">04</span> Formation &amp; renforcement des capacités</a>
         </nav>
       </div>
 
@@ -147,12 +173,25 @@
 <!-- ===================== PIED DE PAGE ===================== -->
 <footer class="site-footer">
   <div class="site-footer__inner">
+
+    <!-- Bandeau d'appel : signature de l'ONG et deux actions -->
+    <div class="footer-top">
+      <div class="footer-top__texte">
+        <span class="footer-top__eyebrow"><span class="footer-top__puce" aria-hidden="true"></span> Groupe Savoir Plus</span>
+        <p class="footer-top__titre">Le savoir, c'est le pouvoir</p>
+        <p class="footer-top__sous">ONG au service du savoir, de la jeunesse et du développement durable.</p>
+      </div>
+      <div class="footer-top__actions">
+        <a class="btn btn--gold btn--md" href="index.html#contact">Nous contacter <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--md" href="don.html">Nous soutenir <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
     <div class="site-footer__grid">
 
-      <div class="site-footer__brand">
+      <div class="footer-carte site-footer__brand">
         <span class="site-footer__plate"><img src="assets/logo.png" alt="Groupe Savoir Plus" width="80" height="50"></span>
         <p class="site-footer__baseline">ONG au service du savoir, de la jeunesse et du développement durable.</p>
-        <div class="site-footer__motto">« Le savoir, c'est le pouvoir »</div>
         <div class="social">
           <a class="is-fb" href="https://www.facebook.com/share/1BjjaJTPXX/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
           <a class="is-in" href="https://www.linkedin.com/company/groupe-savoir-plus/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -160,21 +199,19 @@
         </div>
       </div>
 
-      <div>
+      <div class="footer-carte">
         <h2>Explorer</h2>
-        <div class="rule rule--sm" aria-hidden="true"></div>
-        <div class="footer-links">
+        <div class="footer-links footer-links--puces">
           <a href="index.html#accueil">Accueil</a>
-          <a href="index.html#services">Domaines</a>
+          <a href="domaine-recherche-terrain.html">Domaines</a>
           <a href="activites.html">Activités</a>
           <a href="index.html#actualites">Actualités</a>
         </div>
       </div>
 
-      <div>
+      <div class="footer-carte">
         <h2>S'impliquer</h2>
-        <div class="rule rule--sm" aria-hidden="true"></div>
-        <div class="footer-links">
+        <div class="footer-links footer-links--puces">
           <a href="index.html#recrutement">Rejoindre</a>
           <a href="don.html">Nous soutenir</a>
           <a href="index.html#partenaires">Devenir partenaire</a>
@@ -182,15 +219,25 @@
         </div>
       </div>
 
-      <div>
-        <h2>Prendre contact</h2>
-        <div class="rule rule--sm" aria-hidden="true"></div>
-        <div class="footer-links">
-          <a href="mailto:gsavoirplus2024@gmail.com"><span class="ico" aria-hidden="true">✉</span> gsavoirplus2024@gmail.com</a>
-          <a href="tel:+2290167867635"><span class="ico" aria-hidden="true">☎</span> 01 67 86 76 35</a>
-          <a href="tel:+2290140030332"><span class="ico" aria-hidden="true">☎</span> 01 40 03 03 32</a>
-          <a href="tel:+2290199820433"><span class="ico" aria-hidden="true">☎</span> 01 99 82 04 33</a>
-          <span><span class="ico" aria-hidden="true">📍</span> Abomey-Calavi, Bénin</span>
+      <div class="footer-carte">
+        <h2>Nous joindre</h2>
+        <div class="footer-joindre">
+          <a class="joindre" href="mailto:gsavoirplus2024@gmail.com">
+            <span class="joindre__ico" aria-hidden="true">✉</span>
+            <span class="joindre__txt"><span class="joindre__k">Email</span><span class="joindre__v">gsavoirplus2024@gmail.com</span></span>
+          </a>
+          <a class="joindre" href="tel:+2290167867635">
+            <span class="joindre__ico" aria-hidden="true">☎</span>
+            <span class="joindre__txt"><span class="joindre__k">Téléphone</span><span class="joindre__v">01 67 86 76 35 · 01 40 03 03 32 · 01 99 82 04 33</span></span>
+          </a>
+          <a class="joindre" href="https://wa.me/2290140030332" target="_blank" rel="noopener">
+            <span class="joindre__ico" aria-hidden="true">✆</span>
+            <span class="joindre__txt"><span class="joindre__k">WhatsApp</span><span class="joindre__v">Démarrer la conversation</span></span>
+          </a>
+          <div class="joindre joindre--statique">
+            <span class="joindre__ico" aria-hidden="true">📍</span>
+            <span class="joindre__txt"><span class="joindre__k">Adresse</span><span class="joindre__v">Abomey-Calavi, Bénin</span></span>
+          </div>
         </div>
       </div>
 

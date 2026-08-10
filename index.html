@@ -29,7 +29,7 @@
 <div class="topbar">
   <div class="shell topbar__inner">
     <div class="topbar__left">
-      <a href="mailto:gsavoirplus2024@gmail.com"><span aria-hidden="true">✉</span> gsavoirplus2024@gmail.com</a>
+      <a href="mailto:gsavoirplus2024@gmail.com"><span aria-hidden="true">✉</span> <span class="topbar__mail">gsavoirplus2024@gmail.com</span></a>
       </div>
     <div class="topbar__motto">« Le savoir au service du développement »</div>
     <div class="topbar__social">
@@ -49,26 +49,52 @@
     <nav class="nav" aria-label="Navigation principale">
       <a class="nav__link is-current" href="#accueil" aria-current="page">Accueil</a>
       <a class="nav__link" href="#apropos">À propos</a>
-      <a class="nav__link" href="#services">Domaines</a>
-      <a class="nav__link" href="#activites">Activités</a>
+      <a class="nav__link" href="domaine-recherche-terrain.html">Domaines</a>
+      <a class="nav__link" href="activites.html">Activités</a>
       <a class="nav__link" href="#actualites">Actualités</a>
       <a class="nav__link" href="#recrutement">Rejoindre</a>
       <a class="nav__link" href="#contact">Contact</a>
     </nav>
 
     <div class="header-cta">
+      <button class="recherche-btn" type="button" aria-label="Rechercher sur le site"
+              aria-expanded="false" aria-controls="recherche" data-recherche-ouvrir>
+        <span class="recherche-btn__loupe" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </span>
+        <span class="recherche-btn__mot">Recherche</span>
+      </button>
       <a class="btn btn--gold btn--sm" href="don.html">Nous soutenir →</a>
     </div>
 
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>☰</button>
   </div>
 
+  <!-- Panneau de recherche. Le moteur est dans assets/app.js : il parcourt
+       un index de destinations écrit en dur, aucun serveur n'est nécessaire. -->
+  <div class="recherche" id="recherche" hidden>
+    <div class="shell recherche__inner">
+      <label class="sr-only" for="recherche-champ">Rechercher sur le site</label>
+      <div class="recherche__ligne">
+        <span class="recherche__ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </span>
+        <input class="recherche__champ" id="recherche-champ" type="search" autocomplete="off"
+               placeholder="Rechercher une page, un domaine, une activité…" data-recherche-champ>
+        <button class="recherche__fermer" type="button" aria-label="Fermer la recherche" data-recherche-fermer>✕</button>
+      </div>
+      <div class="recherche__resultats" role="listbox" aria-label="Résultats" data-recherche-resultats></div>
+    </div>
+  </div>
+
   <div class="mobile-nav" id="menu-mobile" hidden>
     <div class="shell mobile-nav__inner">
       <a class="mobile-nav__link" href="#accueil">Accueil</a>
       <a class="mobile-nav__link" href="#apropos">À propos</a>
-      <a class="mobile-nav__link" href="#services">Domaines</a>
-      <a class="mobile-nav__link" href="#activites">Activités</a>
+      <a class="mobile-nav__link" href="domaine-recherche-terrain.html">Domaines</a>
+      <a class="mobile-nav__link" href="activites.html">Activités</a>
       <a class="mobile-nav__link" href="#actualites">Actualités</a>
       <a class="mobile-nav__link" href="#recrutement">Rejoindre</a>
       <a class="mobile-nav__link" href="#contact">Contact</a>
@@ -81,7 +107,10 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="accueil">
+  <!-- Deux photos au même emplacement, en fondu enchaîné. Le CSS s'en charge,
+       aucun script n'est nécessaire. -->
   <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__bg hero__bg--2" aria-hidden="true"></div>
   <div class="hero__scrim" aria-hidden="true"></div>
 
   <div class="shell hero__inner">
@@ -197,7 +226,7 @@
 
   <div class="services__grid">
 
-    <a class="service reveal" href="service-etudes.html">
+    <a class="service reveal" href="domaine-recherche-terrain.html">
       <span class="service__num" aria-hidden="true">01</span>
       <div class="service__icon" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#172248" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg>
@@ -208,7 +237,7 @@
       <span class="service__more">Découvrir →</span>
     </a>
 
-    <a class="service reveal" href="service-appui-conseil.html">
+    <a class="service reveal" href="domaine-accompagnement.html">
       <span class="service__num" aria-hidden="true">02</span>
       <div class="service__icon" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#172248" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1" fill="#172248"></circle></svg>
@@ -219,7 +248,7 @@
       <span class="service__more">Découvrir →</span>
     </a>
 
-    <a class="service reveal" href="service-montage.html">
+    <a class="service reveal" href="domaine-valorisation-diffusion.html">
       <span class="service__num" aria-hidden="true">03</span>
       <div class="service__icon" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#172248" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"></rect><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"></path><path d="M9 12l2 2 4-4"></path></svg>
@@ -230,7 +259,7 @@
       <span class="service__more">Découvrir →</span>
     </a>
 
-    <a class="service reveal" href="service-formation.html">
+    <a class="service reveal" href="domaine-formation.html">
       <span class="service__num" aria-hidden="true">04</span>
       <div class="service__icon" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#172248" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 5 2 9l10 4 10-4z"></path><path d="M6 11v5c0 1 2.5 3 6 3s6-2 6-3v-5"></path></svg>
@@ -254,61 +283,50 @@
     <p class="section-head__aside">Explorer nos différentes activités : ateliers, formations, enquêtes et projets communautaires.</p>
   </div>
 
+  <!-- Quatre vignettes strictement identiques, une par domaine.
+       Le survol ne fait qu'un zoom centre, gere par le CSS. -->
   <div class="activites__grid">
 
-    <a class="reveal" data-big="1" href="activites.html">
-      <div class="tile" data-tilt>
-        <img class="tile__img" data-tiltimg src="assets/act-fresque-desertification.jpg" alt="Atelier Fresque de la Désertification" loading="lazy" decoding="async">
+    <a class="reveal" href="activites.html#fresque-desertification">
+      <div class="tile">
+        <img class="tile__img" src="assets/act-fresque-desertification.jpg" alt="Atelier Fresque de la Désertification" loading="lazy" decoding="async">
         <span class="tile__scrim" aria-hidden="true"></span>
-        <div class="tile__cap" data-tiltcap>
+        <div class="tile__cap">
           <span class="tile__tag">Valorisation &amp; diffusion</span>
           <div class="tile__title">Atelier « Fresque de la Désertification »</div>
         </div>
       </div>
     </a>
 
-    <a class="reveal" data-big="0" href="activites.html">
-      <div class="tile" data-tilt>
-        <img class="tile__img" data-tiltimg src="assets/act-formation-excel.jpg" alt="Formation en analyse de données" loading="lazy" decoding="async">
+    <a class="reveal" href="activites.html#formation-excel">
+      <div class="tile">
+        <img class="tile__img" src="assets/act-formation-excel.jpg" alt="Formation en analyse de données" loading="lazy" decoding="async">
         <span class="tile__scrim" aria-hidden="true"></span>
-        <div class="tile__cap" data-tiltcap>
+        <div class="tile__cap">
           <span class="tile__tag">Formation</span>
           <div class="tile__title">Formation en analyse de données</div>
         </div>
       </div>
     </a>
 
-    <a class="reveal" data-big="0" href="activites.html">
-      <div class="tile" data-tilt>
-        <img class="tile__img" data-tiltimg src="assets/act-haies-vives-sakete.jpg" alt="Réhabilitation des sols dégradés" loading="lazy" decoding="async">
+    <a class="reveal" href="activites.html#haies-vives-sakete">
+      <div class="tile">
+        <img class="tile__img" src="assets/act-haies-vives-sakete.jpg" alt="Réhabilitation des sols dégradés" loading="lazy" decoding="async">
         <span class="tile__scrim" aria-hidden="true"></span>
-        <div class="tile__cap" data-tiltcap>
+        <div class="tile__cap">
           <span class="tile__tag">Recherche &amp; terrain</span>
           <div class="tile__title">Réhabilitation des sols dégradés</div>
         </div>
       </div>
     </a>
 
-    <a class="reveal" data-big="0" href="activites.html">
-      <div class="tile" data-tilt>
-        <!-- Même fichier que la bannière (photos identiques au bit près) :
-             le navigateur la sert depuis son cache au lieu de retélécharger 446 Ko. -->
-        <img class="tile__img" data-tiltimg src="assets/accueil-hero.jpg" alt="Ambassadeur du numérique" loading="lazy" decoding="async">
+    <a class="reveal" href="activites.html#relais-universitaires">
+      <div class="tile">
+        <img class="tile__img" src="assets/don-actions.jpg" alt="Séance d'échange avec les relais universitaires" loading="lazy" decoding="async">
         <span class="tile__scrim" aria-hidden="true"></span>
-        <div class="tile__cap" data-tiltcap>
-          <span class="tile__tag">Formation</span>
-          <div class="tile__title">Ambassadeur du numérique</div>
-        </div>
-      </div>
-    </a>
-
-    <a class="reveal" data-big="0" href="activites.html">
-      <div class="tile" data-tilt>
-        <img class="tile__img" data-tiltimg src="assets/act-qgis.jpg" alt="Réalisation de carte avec QGIS" loading="lazy" decoding="async">
-        <span class="tile__scrim" aria-hidden="true"></span>
-        <div class="tile__cap" data-tiltcap>
-          <span class="tile__tag">Formation</span>
-          <div class="tile__title">Réalisation de Carte avec QGIS</div>
+        <div class="tile__cap">
+          <span class="tile__tag">Accompagnement</span>
+          <div class="tile__title">Relais universitaires GSP</div>
         </div>
       </div>
     </a>
@@ -536,34 +554,45 @@
 <!-- ===================== PIED DE PAGE ===================== -->
 <footer class="site-footer">
   <div class="site-footer__inner">
+
+    <!-- Bandeau d'appel : signature de l'ONG et deux actions -->
+    <div class="footer-top">
+      <div class="footer-top__texte">
+        <span class="footer-top__eyebrow"><span class="footer-top__puce" aria-hidden="true"></span> Groupe Savoir Plus</span>
+        <p class="footer-top__titre">Le savoir, c'est le pouvoir</p>
+        <p class="footer-top__sous">ONG au service du savoir, de la jeunesse et du développement durable.</p>
+      </div>
+      <div class="footer-top__actions">
+        <a class="btn btn--gold btn--md" href="#contact">Nous contacter <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--md" href="don.html">Nous soutenir <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
     <div class="site-footer__grid">
 
-      <div class="site-footer__brand">
+      <div class="footer-carte site-footer__brand">
         <span class="site-footer__plate"><img src="assets/logo.png" alt="Groupe Savoir Plus" width="80" height="50"></span>
         <p class="site-footer__baseline">ONG au service du savoir, de la jeunesse et du développement durable.</p>
-        <div class="site-footer__motto">« Le savoir, c'est le pouvoir »</div>
         <div class="social">
-          <a class="is-fb" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a class="is-fb" href="https://www.facebook.com/share/1BjjaJTPXX/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
           <a class="is-in" href="https://www.linkedin.com/company/groupe-savoir-plus/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-          <a class="is-wa" href="https://wa.me/2290167867635" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+          <a class="is-wa" href="https://wa.me/2290140030332" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
         </div>
       </div>
 
-      <div>
+      <div class="footer-carte">
         <h2>Explorer</h2>
-        <div class="rule rule--sm" aria-hidden="true"></div>
-        <div class="footer-links">
+        <div class="footer-links footer-links--puces">
           <a href="#accueil">Accueil</a>
-          <a href="#services">Domaines</a>
-          <a href="#activites">Activités</a>
+          <a href="domaine-recherche-terrain.html">Domaines</a>
+          <a href="activites.html">Activités</a>
           <a href="#actualites">Actualités</a>
         </div>
       </div>
 
-      <div>
+      <div class="footer-carte">
         <h2>S'impliquer</h2>
-        <div class="rule rule--sm" aria-hidden="true"></div>
-        <div class="footer-links">
+        <div class="footer-links footer-links--puces">
           <a href="#recrutement">Rejoindre</a>
           <a href="don.html">Nous soutenir</a>
           <a href="#partenaires">Devenir partenaire</a>
@@ -571,15 +600,25 @@
         </div>
       </div>
 
-      <div>
-        <h2>Prendre contact</h2>
-        <div class="rule rule--sm" aria-hidden="true"></div>
-        <div class="footer-links">
-          <a href="mailto:gsavoirplus2024@gmail.com"><span class="ico" aria-hidden="true">✉</span> gsavoirplus2024@gmail.com</a>
-          <a href="tel:+2290167867635"><span class="ico" aria-hidden="true">☎</span> 01 67 86 76 35</a>
-          <a href="tel:+2290140030332"><span class="ico" aria-hidden="true">☎</span> 01 40 03 03 32</a>
-          <a href="tel:+2290199820433"><span class="ico" aria-hidden="true">☎</span> 01 99 82 04 33</a>
-          <span><span class="ico" aria-hidden="true">📍</span> Abomey-Calavi, Bénin</span>
+      <div class="footer-carte">
+        <h2>Nous joindre</h2>
+        <div class="footer-joindre">
+          <a class="joindre" href="mailto:gsavoirplus2024@gmail.com">
+            <span class="joindre__ico" aria-hidden="true">✉</span>
+            <span class="joindre__txt"><span class="joindre__k">Email</span><span class="joindre__v">gsavoirplus2024@gmail.com</span></span>
+          </a>
+          <a class="joindre" href="tel:+2290167867635">
+            <span class="joindre__ico" aria-hidden="true">☎</span>
+            <span class="joindre__txt"><span class="joindre__k">Téléphone</span><span class="joindre__v">01 67 86 76 35 · 01 40 03 03 32 · 01 99 82 04 33</span></span>
+          </a>
+          <a class="joindre" href="https://wa.me/2290140030332" target="_blank" rel="noopener">
+            <span class="joindre__ico" aria-hidden="true">✆</span>
+            <span class="joindre__txt"><span class="joindre__k">WhatsApp</span><span class="joindre__v">Démarrer la conversation</span></span>
+          </a>
+          <div class="joindre joindre--statique">
+            <span class="joindre__ico" aria-hidden="true">📍</span>
+            <span class="joindre__txt"><span class="joindre__k">Adresse</span><span class="joindre__v">Abomey-Calavi, Bénin</span></span>
+          </div>
         </div>
       </div>
 
@@ -591,7 +630,8 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/2290167867635" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+<!-- ===================== BOUTON WHATSAPP FLOTTANT ===================== -->
+<a class="wa-float" href="https://wa.me/2290140030332" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
   <span aria-hidden="true">✆</span>
 </a>
 

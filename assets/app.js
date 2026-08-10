@@ -52,8 +52,141 @@
     });
 
     // Repasser en navigation large doit refermer le panneau mobile.
-    window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) {
+    // 761px = le seuil où le CSS réaffiche la navigation complète.
+    window.matchMedia('(min-width: 761px)').addEventListener('change', function (e) {
       if (e.matches) setOpen(false);
+    });
+  })();
+
+  /* ---------- Recherche ----------
+     Le site est statique : il n'y a pas de serveur pour interroger une base.
+     On garde donc en dur la liste des destinations du site, et on la filtre
+     dans le navigateur. C'est instantané, et il n'y a rien à installer.
+
+     Pour ajouter une entrée : compléter DESTINATIONS ci-dessous. Le champ
+     `mots` sert aux synonymes, il n'est pas affiché.                        */
+  var DESTINATIONS = [
+    // Pages principales
+    { titre: 'Accueil', ou: 'Page', url: 'index.html', mots: 'accueil page principale' },
+    { titre: 'À propos de l\'ONG', ou: 'Accueil', url: 'index.html#apropos', mots: 'mission vision objectifs qui sommes-nous' },
+    { titre: 'Nos domaines d\'intervention', ou: 'Accueil', url: 'index.html#services', mots: 'services prestations' },
+    { titre: 'Nos activités réalisées', ou: 'Accueil', url: 'index.html#activites', mots: 'terrain projets' },
+    { titre: 'Actualités LinkedIn', ou: 'Accueil', url: 'index.html#actualites', mots: 'publications news' },
+    { titre: 'Nos partenaires', ou: 'Accueil', url: 'index.html#partenaires', mots: 'partenariat universites' },
+    { titre: 'Nous rejoindre', ou: 'Accueil', url: 'index.html#recrutement', mots: 'recrutement emploi stage benevolat candidature' },
+    { titre: 'Contact', ou: 'Accueil', url: 'index.html#contact', mots: 'email telephone whatsapp adresse ecrire' },
+    { titre: 'Nous soutenir', ou: 'Page', url: 'don.html', mots: 'don donner soutien kkiapay paiement mtn moov visa' },
+    { titre: 'Toutes nos activités', ou: 'Page', url: 'activites.html', mots: 'liste activites filtres' },
+
+    // Les quatre domaines
+    { titre: 'Recherche & études de terrain', ou: 'Domaine', url: 'domaine-recherche-terrain.html', mots: 'etudes diagnostics filieres redaction scientifique faisabilite' },
+    { titre: 'Accompagnement & mentorat', ou: 'Domaine', url: 'domaine-accompagnement.html', mots: 'appui conseil coopératives financement structuration' },
+    { titre: 'Valorisation & diffusion', ou: 'Domaine', url: 'domaine-valorisation-diffusion.html', mots: 'montage suivi evaluation ateliers webinaires sensibilisation' },
+    { titre: 'Formation & renforcement des capacités', ou: 'Domaine', url: 'domaine-formation.html', mots: 'r stata spss nvivo qgis kobocollect sig methodologie entrepreneuriat' },
+
+    // Les dix activités, vers leur carte exacte
+    { titre: 'Relais universitaires GSP', ou: 'Activité', url: 'activites.html#relais-universitaires', mots: 'accompagnement echange universites' },
+    { titre: 'Analyse de données qualitatives (NVivo)', ou: 'Activité', url: 'activites.html#analyse-qualitative-nvivo', mots: 'formation kobotoolbox enquetes' },
+    { titre: 'Mise en place de haies vives à Sakété', ou: 'Activité', url: 'activites.html#haies-vives-sakete', mots: 'recherche terrain sakete sols' },
+    { titre: 'Formation en analyse de données avec Excel', ou: 'Activité', url: 'activites.html#formation-excel', mots: 'formation excel tableur' },
+    { titre: 'Formation sur la réalisation de Poster', ou: 'Activité', url: 'activites.html#formation-poster', mots: 'formation poster communication scientifique' },
+    { titre: 'Réalisation de carte avec QGIS', ou: 'Activité', url: 'activites.html#carte-qgis', mots: 'formation qgis cartographie sig' },
+    { titre: 'Recherche scientifique à l\'ère de l\'IA', ou: 'Activité', url: 'activites.html#recherche-ia', mots: 'intelligence artificielle methodologie' },
+    { titre: 'Atelier « Fresque de la Désertification »', ou: 'Activité', url: 'activites.html#fresque-desertification', mots: 'sensibilisation desertification terres' },
+    { titre: 'Ambassadeur du numérique', ou: 'Activité', url: 'activites.html#ambassadeur-numerique', mots: 'formation eleves outils numeriques' },
+    { titre: 'Atelier Final GSP 2025', ou: 'Activité', url: 'activites.html#atelier-final-2025', mots: 'bilan annuel membres' },
+  ];
+
+  (function recherche() {
+    var ouvrir = document.querySelector('[data-recherche-ouvrir]');
+    var panneau = document.getElementById('recherche');
+    if (!ouvrir || !panneau) return;
+
+    var champ = panneau.querySelector('[data-recherche-champ]');
+    var sortie = panneau.querySelector('[data-recherche-resultats]');
+    var fermer = panneau.querySelector('[data-recherche-fermer]');
+
+    /* Les pages internes sont à la racine, comme index.html : les liens de
+       DESTINATIONS fonctionnent tels quels depuis n'importe quelle page. */
+    function sansAccent(t) {
+      return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+
+    /* Les résultats sont construits en créant des nœuds, jamais avec
+       innerHTML : la requête vient de l'utilisateur, et l'insérer comme du
+       HTML permettrait d'exécuter du code dans la page. */
+    function message(texte) {
+      sortie.textContent = '';
+      var p = document.createElement('p');
+      p.className = 'recherche__vide';
+      p.textContent = texte;
+      sortie.appendChild(p);
+    }
+
+    function afficher(liste, requete) {
+      if (!requete) return message('Tapez un mot : une page, un domaine, une activité…');
+      if (!liste.length) return message('Aucun résultat pour « ' + requete + ' ».');
+
+      sortie.textContent = '';
+      liste.slice(0, 8).forEach(function (d) {
+        var a = document.createElement('a');
+        a.className = 'recherche__item';
+        a.href = d.url;
+        a.setAttribute('role', 'option');
+
+        var ou = document.createElement('span');
+        ou.className = 'recherche__ou';
+        ou.textContent = d.ou;
+
+        var titre = document.createElement('span');
+        titre.className = 'recherche__titre';
+        titre.textContent = d.titre;
+
+        a.appendChild(ou);
+        a.appendChild(titre);
+        sortie.appendChild(a);
+      });
+    }
+
+    function chercher() {
+      var q = sansAccent(champ.value.trim());
+      if (!q) return afficher([], '');
+      var mots = q.split(/\s+/);
+      var trouves = DESTINATIONS
+        .map(function (d) {
+          var foin = sansAccent(d.titre + ' ' + d.ou + ' ' + d.mots);
+          // Tous les mots tapés doivent apparaître : la recherche se resserre
+          // au fur et à mesure de la frappe.
+          if (!mots.every(function (m) { return foin.indexOf(m) !== -1; })) return null;
+          // Un mot trouvé dans le titre pèse plus qu'un simple synonyme.
+          var score = sansAccent(d.titre).indexOf(mots[0]) === 0 ? 0 : 1;
+          return { d: d, score: score };
+        })
+        .filter(Boolean)
+        .sort(function (a, b) { return a.score - b.score; })
+        .map(function (x) { return x.d; });
+      afficher(trouves, champ.value.trim());
+    }
+
+    function basculer(ouvert) {
+      panneau.hidden = !ouvert;
+      ouvrir.setAttribute('aria-expanded', String(ouvert));
+      if (ouvert) { champ.focus(); chercher(); }
+      else { champ.value = ''; }
+    }
+
+    ouvrir.addEventListener('click', function () { basculer(panneau.hidden); });
+    fermer.addEventListener('click', function () { basculer(false); ouvrir.focus(); });
+    champ.addEventListener('input', chercher);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panneau.hidden) { basculer(false); ouvrir.focus(); }
+    });
+    // Un clic en dehors referme, sans gêner la navigation dans les résultats.
+    document.addEventListener('click', function (e) {
+      if (panneau.hidden) return;
+      if (panneau.contains(e.target) || ouvrir.contains(e.target)) return;
+      basculer(false);
     });
   })();
 
@@ -105,37 +238,6 @@
     }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
 
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
-  })();
-
-  /* ---------- Effet de bascule sur les vignettes Activités ----------
-     Réservé au pointeur fin (souris). Sur écran tactile, la bascule
-     resterait figée après le tap, faute d'événement de sortie.      */
-  (function tilt() {
-    if (reduceMotion) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-    var tiles = document.querySelectorAll('[data-tilt]');
-    Array.prototype.forEach.call(tiles, function (el) {
-      var img = el.querySelector('[data-tiltimg]');
-      var cap = el.querySelector('[data-tiltcap]');
-
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = 'perspective(700px) rotateY(' + (px * 10) + 'deg) rotateX(' + (-py * 10) + 'deg) scale(1.04)';
-        el.style.boxShadow = '0 30px 60px rgba(30,43,84,0.32)';
-        if (img) img.style.transform = 'translate(' + (-px * 16) + 'px,' + (-py * 16) + 'px) scale(1.12)';
-        if (cap) cap.style.transform = 'translateY(-6px)';
-      });
-
-      el.addEventListener('pointerleave', function () {
-        el.style.transform = '';
-        el.style.boxShadow = '0 10px 26px rgba(30,43,84,0.12)';
-        if (img) img.style.transform = '';
-        if (cap) cap.style.transform = '';
-      });
-    });
   })();
 
   /* ---------- Bandeau chiffré : décompte à l'apparition ----------

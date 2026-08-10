@@ -73,7 +73,7 @@ var KKIAPAY_SANDBOX = true;
   payBtn.addEventListener('click', function () {
     if (!KKIAPAY_PUBLIC_KEY) {
       show(
-        'Le paiement en ligne n’est pas encore activé. Vous pouvez nous écrire à gsavoirplus2024@gmail.com ou faire un don directement sur le +229 01 69 72 74 63 (AKOMEDI Moudjibou)',
+        'Le paiement en ligne n’est pas encore activé. Vous pouvez nous écrire à gsavoirplus2024@gmail.com ou faire un don directement sur le +229 01 69 72 74 63',
         'warn'
       );
       return;
