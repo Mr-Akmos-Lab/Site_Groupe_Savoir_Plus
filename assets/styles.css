@@ -182,12 +182,21 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-/* Fondu enchaîné des deux photos du hero : chacune reste affichée environ
-   7 secondes, la transition dure 1 seconde. */
-@keyframes gsp-hero-fondu {
-  0%, 44%   { opacity: 0; }
-  50%, 94%  { opacity: 1; }
-  100%      { opacity: 0; }
+/* Fondu enchaîné des trois photos du hero. Cycle de 24 secondes : chaque
+   photo reste affichée 7 secondes, la transition dure 1 seconde.
+
+   Les calques sont empilés, le premier au fond. Chaque calque doit revenir à
+   zéro pendant qu'un autre le recouvre entièrement, jamais à découvert : deux
+   photos qui s'effacent en même temps se mélangeraient à l'écran. */
+@keyframes gsp-hero-fondu-2 {
+  0%, 29.17%     { opacity: 0; }   /*  0 -> 7 s   : la photo 1 est visible */
+  33.33%, 75%    { opacity: 1; }   /*  8 -> 18 s  : photo 2, puis recouverte */
+  79.17%, 100%   { opacity: 0; }   /* 19 s        : s'efface à l'abri du calque 3 */
+}
+@keyframes gsp-hero-fondu-3 {
+  0%, 62.5%      { opacity: 0; }   /*  0 -> 15 s  */
+  66.67%, 95.83% { opacity: 1; }   /* 16 -> 23 s  : photo 3 */
+  100%           { opacity: 0; }   /* 24 s        : retour à la photo 1 */
 }
 
 .js .reveal {
@@ -418,10 +427,11 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
   overflow: hidden;
 }
 /* ---------- Diaporama de fond ----------
-   Deux photos superposées au même emplacement. La seconde est posée par
-   dessus et son opacité est animée : elle apparaît, reste, puis s'efface,
-   ce qui donne un fondu enchaîné entre les deux, sans JavaScript.
-   background-size: cover garantit qu'aucune des deux ne déborde. */
+   Trois photos superposées au même emplacement. Les deux suivantes sont
+   posées par dessus et leur opacité est animée : chacune apparaît, reste,
+   puis s'efface, ce qui donne un fondu enchaîné, sans JavaScript.
+   Les trois partagent le même cadrage : background-size: cover et le même
+   point d'ancrage, donc aucune ne déborde ni ne se recadre autrement. */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -433,9 +443,14 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
   background-position: center 45%;
 }
 .hero__bg--2 {
-  background-image: url('hero_2.jpg');
+  background-image: url('accueil-hero-2.jpg');
   opacity: 0;
-  animation: gsp-hero-fondu 16s ease-in-out infinite;
+  animation: gsp-hero-fondu-2 24s ease-in-out infinite;
+}
+.hero__bg--3 {
+  background-image: url('accueil-hero-3.jpg');
+  opacity: 0;
+  animation: gsp-hero-fondu-3 24s ease-in-out infinite;
 }
 .hero__scrim {
   position: absolute;
@@ -600,7 +615,7 @@ input::placeholder, textarea::placeholder { color: #9aa0b5; }
 .impact__lbl { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #c3cade; }
 
 /* ---------- Services ---------- */
-.services { background: var(--cream); padding: 10px var(--gutter) 70px; }
+.services { background: var(--cream); padding: 20px var(--gutter) 30px; }
 .services__intro { max-width: 760px; margin: 0 auto; text-align: center; }
 .services__intro .hand { font-size: 24px; margin-bottom: 4px; }
 .services__intro .h-section { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; margin: 6px 0 16px; }
@@ -1218,6 +1233,11 @@ textarea.field { resize: vertical; }
   overflow: hidden;
   padding: 60px var(--gutter);
 }
+/* Variante photo du bandeau. Aucune page ne s'en sert aujourd'hui, les 6 pages
+   internes utilisant le fond dessiné ci-dessous. On la garde volontairement :
+   c'est ce qui permet de remettre une photo sur un bandeau en deux lignes de
+   HTML, la procédure est décrite dans le README. Les deux règles vont toujours
+   ensemble, le voile assombrit la photo pour garder le texte lisible. */
 .page-banner__img {
   position: absolute;
   inset: 0;
@@ -1231,6 +1251,34 @@ textarea.field { resize: vertical; }
   inset: 0;
   background: linear-gradient(90deg, rgba(23, 34, 72, .95), rgba(23, 34, 72, .72));
 }
+/* ---------- Bandeau de page sans photo ----------
+   Variante utilisée par la page « Nous soutenir ». Le fond est entièrement
+   dessiné en CSS, aux couleurs du site : rien à télécharger, et le titre
+   reste lisible quelle que soit la largeur.
+
+   Trois calques :
+     1. dégradé de bleus, du plus sombre à gauche au plus clair à droite ;
+     2. halo doré diffus en haut à droite, qui creuse la profondeur ;
+     3. bandes obliques dorées très pâles, à la même inclinaison que le trait
+        doré du kicker (.hero__slash), pour rester dans le langage du site. */
+.page-banner--motif {
+  background:
+    radial-gradient(120% 140% at 88% 0%, rgba(224, 169, 46, .22) 0%, rgba(224, 169, 46, 0) 55%),
+    linear-gradient(105deg, var(--navy-darkest) 0%, var(--navy-deep) 45%, var(--navy-alt) 100%);
+}
+.page-banner__motif {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(-24deg,
+    rgba(224, 169, 46, .10) 0 2px,
+    rgba(224, 169, 46, 0) 2px 26px);
+  /* Les bandes s'effacent vers la gauche : elles décorent le côté droit sans
+     jamais passer derrière le titre. Si le navigateur ignore le masque, elles
+     restent à 10 % d'opacité, le texte blanc reste parfaitement lisible. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 58%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 58%);
+}
+
 .page-banner__inner { position: relative; z-index: 2; max-width: var(--content); margin: 0 auto; }
 
 .breadcrumb {
@@ -2066,7 +2114,7 @@ textarea.field { resize: vertical; }
   .news__track, .partners__track { animation: none; }
   /* Le diaporama du hero s'arrête sur la première photo plutôt que de
      clignoter d'une image à l'autre. */
-  .hero__bg--2 { animation: none; opacity: 0; }
+  .hero__bg--2, .hero__bg--3 { animation: none; opacity: 0; }
 }
 
 /* ---------- Impression ---------- */
