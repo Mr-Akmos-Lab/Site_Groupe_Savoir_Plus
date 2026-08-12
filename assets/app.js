@@ -308,11 +308,24 @@
      5. FORMULAIRES
      ========================================================= */
 
-  /* ---------- Formulaire de contact (démonstration) ---------- */
+  /* ---------- Formulaire de contact ----------
+     Le message part vers Netlify Forms. On envoie nous-mêmes avec fetch
+     plutôt que de laisser le navigateur soumettre la page : le visiteur
+     reste sur place et voit la confirmation sous le bouton, au lieu d'être
+     expédié sur la page de remerciement générique de Netlify.
+
+     Netlify attend les données au format d'un formulaire classique, pas en
+     JSON, d'où URLSearchParams et l'en-tête x-www-form-urlencoded. Le champ
+     caché form-name est inclus automatiquement puisqu'il fait partie du
+     formulaire.
+
+     En local, cet envoi échoue forcément : il n'y a pas de Netlify derrière.
+     Le message d'erreur le dit, pour ne pas croire à une panne du site. */
   (function form() {
     var form = document.querySelector('[data-form]');
     if (!form) return;
     var status = form.querySelector('[data-form-status]');
+    var bouton = form.querySelector('button[type="submit"]');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -328,11 +341,26 @@
         return;
       }
 
-      // Aucun back-end n'est branché : la page se contente de confirmer.
-      // Pour la mise en production, ajouter l'attribut `netlify` au <form>
-      // (Netlify Forms) ou pointer l'action vers Formspree.
-      show('Merci ! Votre message a bien été pris en compte. (Démonstration, rien n\'est encore envoyé.)', true);
-      form.reset();
+      var libelle = bouton ? bouton.textContent : '';
+      if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
+      show('Envoi en cours…', true);
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('statut ' + r.status);
+          show('Merci ! Votre message a bien été envoyé. Nous vous répondons sous 48 heures ouvrées.', true);
+          form.reset();
+        })
+        .catch(function () {
+          show("L'envoi n'a pas abouti. Écrivez-nous à gsavoirplus2024@gmail.com ou sur WhatsApp au 01 40 03 03 32.", false);
+        })
+        .then(function () {
+          if (bouton) { bouton.disabled = false; bouton.textContent = libelle; }
+        });
     });
 
     function show(message, ok) {

@@ -151,7 +151,7 @@
         </div>
         <h3>Nos objectifs</h3>
         <div class="rule rule--sm" aria-hidden="true"></div>
-        <p>Pour y parvenir, GSP s'engage à:</p>
+        <p>Pour y parvenir, GSP s'engage à :</p>
         <ul class="apropos__list">
           <li>développer les compétences des étudiants, chercheurs et professionnels ;</li>
           <li>mener des recherches participatives et des études de terrain avec les communautés, la société civile, les institutions publiques et le secteur privé ;</li>
@@ -294,7 +294,6 @@
         <span class="tile__scrim" aria-hidden="true"></span>
         <div class="tile__cap">
           <span class="tile__tag">Valorisation &amp; diffusion</span>
-          <div class="tile__title">Atelier « Fresque de la Désertification »</div>
         </div>
       </div>
     </a>
@@ -305,7 +304,7 @@
         <span class="tile__scrim" aria-hidden="true"></span>
         <div class="tile__cap">
           <span class="tile__tag">Formation</span>
-          <div class="tile__title">Formation en analyse de données</div>
+
         </div>
       </div>
     </a>
@@ -316,7 +315,6 @@
         <span class="tile__scrim" aria-hidden="true"></span>
         <div class="tile__cap">
           <span class="tile__tag">Recherche &amp; terrain</span>
-          <div class="tile__title">Réhabilitation des sols dégradés</div>
         </div>
       </div>
     </a>
@@ -327,7 +325,6 @@
         <span class="tile__scrim" aria-hidden="true"></span>
         <div class="tile__cap">
           <span class="tile__tag">Accompagnement</span>
-          <div class="tile__title">Relais universitaires GSP</div>
         </div>
       </div>
     </a>
@@ -455,34 +452,10 @@
   </div>
 
   <div class="jobs__grid">
-
     <article class="job reveal">
-      <div class="job__tags">
-        <span class="job__tag">Abomey-Calavi</span>
-      </div>
-      <h3 class="job__title">Stagiaire</h3>
-      <p class="job__desc">Participer aux activités de l'Organisation, nous appuyer dans nos formations et projets de suivi-évaluation.</p>
-      <a class="btn btn--navy btn--block btn--sm" href="mailto:gsavoirplus2024@gmail.com?subject=Candidature%20-%20Stagiaire">Postuler</a>
+      <h3 class="job__title">Votre rôle</h3>
+      <p class="job__desc">Stagiaire, formateur ou bénévole : rejoignez-nous pour former, évaluer et porter nos projets sur le terrain.</p>
     </article>
-
-    <article class="job reveal">
-      <div class="job__tags">
-        <span class="job__tag">Terrain</span>
-      </div>
-      <h3 class="job__title">Formateur</h3>
-      <p class="job__desc">Faire des formations à l'endroit des producteurs sur le terrain et restituer les résultats.</p>
-      <a class="btn btn--navy btn--block btn--sm" href="mailto:gsavoirplus2024@gmail.com?subject=Candidature%20-%20Formateur">Postuler</a>
-    </article>
-
-    <article class="job reveal">
-      <div class="job__tags">
-        <span class="job__tag">Bénévolat</span>
-      </div>
-      <h3 class="job__title">Coordonnateur Projet Lead</h3>
-      <p class="job__desc">Porter la voix de l'ONG, appuyer nos activités et nos actions.</p>
-      <a class="btn btn--navy btn--block btn--sm" href="mailto:gsavoirplus2024@gmail.com?subject=Candidature%20-%20Coordonnateur">Postuler</a>
-    </article>
-
   </div>
 
   <div class="jobs__banner reveal">
@@ -528,7 +501,18 @@
       </div>
     </div>
 
-    <form class="contact__form" data-form novalidate>
+    <!-- Formulaire branché sur Netlify Forms.
+         name + data-netlify : Netlify lit le HTML au déploiement et crée le
+         point de collecte. Le champ caché form-name lui dit de quel
+         formulaire vient l'envoi, il est obligatoire.
+         netlify-honeypot : un champ invisible que seuls les robots
+         remplissent. S'il arrive rempli, l'envoi est jeté sans rien casser.
+         Attention : tout ceci ne fonctionne qu'une fois le site en ligne sur
+         Netlify. En local, l'envoi échoue, c'est normal. -->
+    <form class="contact__form" name="contact" method="POST"
+          data-netlify="true" netlify-honeypot="bot-field" data-form novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Ne pas remplir si vous êtes humain : <input name="bot-field"></label></p>
       <div class="contact__form-grid">
         <label class="sr-only" for="f-nom">Nom complet</label>
         <input class="field" id="f-nom" name="nom" type="text" required placeholder="Nom complet" autocomplete="name">
