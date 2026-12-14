@@ -44,3 +44,37 @@
     item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { b.focus(); b.blur(); } });
   });
 })();
+
+/* Bande défilante des activités : flèches et compteur « 1 / 4 ». */
+(function () {
+  'use strict';
+  var bande = document.querySelector('[data-defile]');
+  if (!bande) return;
+  var items = bande.querySelectorAll('.defile__item');
+  var compteur = document.querySelector('[data-defile-compteur]');
+  var prec = document.querySelector('[data-defile-prec]');
+  var suiv = document.querySelector('[data-defile-suiv]');
+  function courant() {
+    var g = bande.getBoundingClientRect().left, best = 0, d = Infinity;
+    Array.prototype.forEach.call(items, function (it, i) {
+      var x = Math.abs(it.getBoundingClientRect().left - g);
+      if (x < d) { d = x; best = i; }
+    });
+    return best;
+  }
+  function aller(i) {
+    i = Math.max(0, Math.min(items.length - 1, i));
+    bande.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+  }
+  function maj() {
+    var i = courant();
+    if (compteur) compteur.textContent = (i + 1) + ' / ' + items.length;
+    if (prec) prec.disabled = bande.scrollLeft < 4;
+    if (suiv) suiv.disabled = bande.scrollLeft + bande.clientWidth >= bande.scrollWidth - 4;
+  }
+  if (prec) prec.addEventListener('click', function () { aller(courant() - 1); });
+  if (suiv) suiv.addEventListener('click', function () { aller(courant() + 1); });
+  bande.addEventListener('scroll', function () { window.requestAnimationFrame(maj); }, { passive: true });
+  window.addEventListener('resize', maj);
+  maj();
+})();
