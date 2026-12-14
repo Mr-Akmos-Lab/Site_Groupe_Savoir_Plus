@@ -116,6 +116,8 @@ p, ul, ol, dl, dd { margin: 0; }
 .une__photo { position: absolute; inset: 0; background: url(accueil-hero.jpg) center 35% / cover no-repeat; }
 .une__photo--2 { background-image: url(accueil-hero-2.jpg); opacity: 0; animation: fondu-2 24s ease-in-out infinite; }
 .une__photo--3 { background-image: url(accueil-hero-3.jpg); opacity: 0; animation: fondu-3 24s ease-in-out infinite; }
+/* Deux arcs or fins en haut à droite de la photo. */
+.une__arcs { position: absolute; z-index: 1; top: 0; right: 0; width: 380px; height: 380px; fill: none; stroke: var(--or); stroke-width: 1.3; }
 @keyframes fondu-2 { 0%, 29.17% { opacity: 0; } 33.33%, 75% { opacity: 1; } 79.17%, 100% { opacity: 0; } }
 @keyframes fondu-3 { 0%, 62.5% { opacity: 0; } 66.67%, 95.83% { opacity: 1; } 100% { opacity: 0; } }
 .une__panneau {
@@ -160,7 +162,8 @@ p, ul, ol, dl, dd { margin: 0; }
 .domaines__grille { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .domaine { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: #fff; background: var(--nuit); border-radius: 10px; overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 .domaine:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 23, 51, .22); color: #fff; }
-.domaine__photo { aspect-ratio: 4 / 3; overflow: hidden; }
+.domaine__photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.domaine__pastille { position: absolute; left: 16px; top: 16px; background: var(--or); color: var(--nuit); font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 1; padding: 7px 10px; border-radius: 4px; }
 .domaine__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .domaine:hover .domaine__photo img { transform: scale(1.05); }
 .domaine__corps { display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 28px; flex: 1; }
@@ -183,13 +186,19 @@ p, ul, ol, dl, dd { margin: 0; }
 .defile__cat { position: absolute; z-index: 1; left: 22px; top: 20px; background: var(--or); color: var(--nuit); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
 .defile__titre { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 22px; font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.15; }
 
-/* ---------- Projets : liste éditoriale sur bleu nuit ---------- */
+/* ---------- Projets : cartes, photo ou emblème or ---------- */
 .projets { background: var(--nuit-2); padding-block: 112px; }
-.projets__liste { list-style: none; padding: 0; border-top: 1px solid rgba(255, 255, 255, .18); }
-.projets__liste li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: baseline; padding: 36px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
-.projets__nom { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 46px); font-weight: 600; line-height: 1.05; color: #fff; }
-.projets__liste li:hover .projets__nom { color: var(--or); }
-.projets__texte { color: rgba(255, 255, 255, .8); font-size: 18px; }
+.projets__grille { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px; }
+.projet { display: flex; flex-direction: column; background: var(--nuit-3); border-radius: 12px; overflow: hidden; }
+.projet__haut { height: 240px; background: #0B1230; }
+.projet__haut img { width: 100%; height: 100%; object-fit: cover; }
+.projet__embleme { position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 0 28px 22px; }
+.projet__embleme span { position: relative; font-family: var(--sans); font-size: 72px; font-weight: 800; letter-spacing: .02em; line-height: 1; color: var(--or); }
+.projet__embleme svg { position: absolute; top: 0; right: 0; width: 210px; height: 210px; fill: none; stroke: var(--or); stroke-width: 1.3; }
+.projet__texte { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.projet__type { font-family: var(--main); font-weight: 600; font-size: 24px; line-height: 1; color: var(--or); }
+.projet h3 { color: #fff; font-size: 28px; }
+.projet p:not(.projet__type) { color: rgba(255, 255, 255, .8); font-size: 16px; }
 
 /* ---------- Publications LinkedIn : liste à étiquettes ---------- */
 .publications { padding-block: 112px; }
@@ -404,7 +413,8 @@ p, ul, ol, dl, dd { margin: 0; }
   .apropos, .domaines, .activites, .projets, .publications, .contact { padding-block: 72px; }
   .tete--ligne { flex-direction: column; align-items: flex-start; gap: 20px; }
   .defile { grid-auto-columns: 80%; }
-  .projets__liste li { grid-template-columns: 1fr; gap: 12px; }
+  .projets__grille { grid-template-columns: 1fr 1fr; }
+  .projet--photo { grid-column: 1 / -1; }
   .nouvelles { grid-template-columns: 1fr; }
   .logos { grid-template-columns: repeat(3, 1fr); }
   .engager__grille { grid-template-columns: 1fr; }
@@ -429,6 +439,10 @@ p, ul, ol, dl, dd { margin: 0; }
   .resultats__liste > div { padding: 0 14px; }
   .resultats__liste > div:nth-child(odd) { padding-left: 0; }
   .domaines__grille { grid-template-columns: 1fr; }
+  .projets__grille { grid-template-columns: 1fr; }
+  .projet__haut { height: 190px; }
+  .projet__embleme span { font-size: 58px; }
+  .une__arcs { width: 220px; height: 220px; }
   .defile { grid-auto-columns: 88%; }
   .defile__titre { font-size: 21px; }
   .nouvelle { grid-template-columns: 96px 1fr; gap: 16px; }
