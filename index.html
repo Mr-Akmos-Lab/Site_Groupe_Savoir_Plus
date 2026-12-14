@@ -501,16 +501,11 @@
       </div>
     </div>
 
-    <!-- Formulaire branché sur Netlify Forms.
-         name + data-netlify : Netlify lit le HTML au déploiement et crée le
-         point de collecte. Le champ caché form-name lui dit de quel
-         formulaire vient l'envoi, il est obligatoire.
-         netlify-honeypot : un champ invisible que seuls les robots
-         remplissent. S'il arrive rempli, l'envoi est jeté sans rien casser.
-         Attention : tout ceci ne fonctionne qu'une fois le site en ligne sur
-         Netlify. En local, l'envoi échoue, c'est normal. -->
+    <!-- Formulaire envoyé par /api/contact (fonction Cloudflare) vers
+         contact@groupesavoirplus.org. bot-field : champ invisible que seuls
+         les robots remplissent ; s'il arrive rempli, rien n'est envoyé. -->
     <form class="contact__form" name="contact" method="POST"
-          data-netlify="true" netlify-honeypot="bot-field" data-form novalidate>
+          data-form novalidate>
       <input type="hidden" name="form-name" value="contact">
       <p hidden><label>Ne pas remplir si vous êtes humain : <input name="bot-field"></label></p>
       <div class="contact__form-grid">
