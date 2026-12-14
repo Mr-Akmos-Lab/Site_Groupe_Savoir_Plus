@@ -41,7 +41,8 @@
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-      btn.textContent = open ? '✕' : '☰';
+      var trait = open ? 'M18 6 6 18M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16';
+      btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="' + trait + '"/></svg>';
     }
 
     btn.addEventListener('click', function () { setOpen(menu.hidden); });
