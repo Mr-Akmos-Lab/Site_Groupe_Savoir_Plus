@@ -6,7 +6,7 @@ const DEST = 'contact@groupesavoirplus.org';
 const EXPEDITEUR = { name: 'Site Groupe Savoir Plus', email: 'contact@groupesavoirplus.org' };
 
 const echap = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const reponse = (ok, status = 200) => new Response(JSON.stringify({ ok }), { status, headers: { 'Content-Type': 'application/json' } });
+const reponse = (ok, status = 200, detail) => new Response(JSON.stringify(detail ? { ok, detail } : { ok }), { status, headers: { 'Content-Type': 'application/json' } });
 
 export async function onRequestPost({ request, env }) {
   let f;
@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
   const sujet = (f.get('sujet') || '').trim().slice(0, 160);
   const message = (f.get('message') || '').trim().slice(0, 5000);
   if (!nom || !contact || !message) return reponse(false, 400);
-  if (!env.BREVO_KEY) return reponse(false, 503);
+  if (!env.BREVO_KEY) return reponse(false, 424, 'cle_absente');
 
   const estEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   const html = `<p><b>Nom :</b> ${echap(nom)}<br><b>Contact :</b> ${echap(contact)}<br><b>Sujet :</b> ${echap(sujet || '(sans sujet)')}</p>`
@@ -40,5 +40,10 @@ export async function onRequestPost({ request, env }) {
     headers: { 'api-key': env.BREVO_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
     body: JSON.stringify(corps),
   });
-  return reponse(r.ok, r.ok ? 200 : 502);
+  if (r.ok) return reponse(true);
+  // Code d'erreur 424 (et non 5xx, que Cloudflare remplace par sa propre page) :
+  // on renvoie le code et le message de Brevo, sans jamais la clé.
+  let detail = 'brevo_' + r.status;
+  try { const j = await r.json(); detail += ' ' + (j.code || '') + ' ' + (j.message || ''); } catch {}
+  return reponse(false, 424, detail.slice(0, 300));
 }
