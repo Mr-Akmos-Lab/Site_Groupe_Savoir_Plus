@@ -116,8 +116,10 @@ p, ul, ol, dl, dd { margin: 0; }
 .une__photo { position: absolute; inset: 0; background: url(accueil-hero.jpg) center 35% / cover no-repeat; }
 .une__photo--2 { background-image: url(accueil-hero-2.jpg); opacity: 0; animation: fondu-2 24s ease-in-out infinite; }
 .une__photo--3 { background-image: url(accueil-hero-3.jpg); opacity: 0; animation: fondu-3 24s ease-in-out infinite; }
+/* Voile bleu nuit sur la photo : voulu, les visages ne doivent pas être trop visibles (comme sur l'ancien site). */
+.une__photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 23, 51, .90) 0%, rgba(23, 34, 72, .80) 50%, rgba(23, 34, 72, .62) 100%); }
 /* Deux arcs or fins en haut à droite de la photo. */
-.une__arcs { position: absolute; z-index: 1; top: 0; right: 0; width: 380px; height: 380px; fill: none; stroke: var(--or); stroke-width: 1.3; }
+.une__arcs { position: absolute; z-index: 2; top: 0; right: 0; width: 380px; height: 380px; fill: none; stroke: var(--or); stroke-width: 1.3; }
 @keyframes fondu-2 { 0%, 29.17% { opacity: 0; } 33.33%, 75% { opacity: 1; } 79.17%, 100% { opacity: 0; } }
 @keyframes fondu-3 { 0%, 62.5% { opacity: 0; } 66.67%, 95.83% { opacity: 1; } 100% { opacity: 0; } }
 .une__panneau {
@@ -283,7 +285,8 @@ p, ul, ol, dl, dd { margin: 0; }
    PAGES INTÉRIEURES
    ========================================================= */
 .bandeau { position: relative; padding-bottom: 8px; }
-.bandeau__photo { height: 380px; background-size: cover; background-position: center 40%; background-color: var(--nuit-2); }
+.bandeau__photo { position: relative; height: 380px; background-size: cover; background-position: center 40%; background-color: var(--nuit-2); }
+.bandeau__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 23, 51, .88) 0%, rgba(23, 34, 72, .72) 100%); }
 .bandeau__panneau { position: relative; z-index: 2; margin-top: -160px; max-width: 900px; background: var(--nuit); color: #fff; padding: 40px 56px 48px; }
 .bandeau .main-ecrite { color: var(--or); }
 .bandeau h1 { color: #fff; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.04; margin-bottom: 18px; }
