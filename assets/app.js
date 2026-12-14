@@ -309,18 +309,9 @@
      ========================================================= */
 
   /* ---------- Formulaire de contact ----------
-     Le message part vers Netlify Forms. On envoie nous-mêmes avec fetch
-     plutôt que de laisser le navigateur soumettre la page : le visiteur
-     reste sur place et voit la confirmation sous le bouton, au lieu d'être
-     expédié sur la page de remerciement générique de Netlify.
-
-     Netlify attend les données au format d'un formulaire classique, pas en
-     JSON, d'où URLSearchParams et l'en-tête x-www-form-urlencoded. Le champ
-     caché form-name est inclus automatiquement puisqu'il fait partie du
-     formulaire.
-
-     En local, cet envoi échoue forcément : il n'y a pas de Netlify derrière.
-     Le message d'erreur le dit, pour ne pas croire à une panne du site. */
+     Le message part vers /api/contact (fonction Cloudflare), qui l'envoie
+     à contact@groupesavoirplus.org par le compte Brevo de l'ONG. Le visiteur
+     reste sur place et voit la confirmation sous le bouton. */
   (function form() {
     var form = document.querySelector('[data-form]');
     if (!form) return;
@@ -345,7 +336,7 @@
       if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
       show('Envoi en cours…', true);
 
-      fetch('/', {
+      fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(new FormData(form)).toString(),
@@ -356,7 +347,7 @@
           form.reset();
         })
         .catch(function () {
-          show("L'envoi n'a pas abouti. Écrivez-nous à gsavoirplus2024@gmail.com ou sur WhatsApp au 01 40 03 03 32.", false);
+          show("L'envoi n'a pas abouti. Écrivez-nous à contact@groupesavoirplus.org ou sur WhatsApp au 01 67 51 08 22.", false);
         })
         .then(function () {
           if (bouton) { bouton.disabled = false; bouton.textContent = libelle; }
