@@ -13,7 +13,7 @@
     7. Autres interactions
 
    Chaque bloc est une fonction auto-exécutée qui sort immédiatement si son
-   marqueur n'existe pas dans la page : le même fichier sert donc les 7 pages.
+   marqueur n'existe pas dans la page : le même fichier sert donc toutes les pages.
    La page don a son propre script, assets/kkiapay.js.
    ========================================================= */
 (function () {
@@ -78,6 +78,7 @@
     { titre: 'Contact', ou: 'Accueil', url: 'index.html#contact', mots: 'email telephone whatsapp adresse ecrire' },
     { titre: 'Nous soutenir', ou: 'Page', url: 'don.html', mots: 'don donner soutien kkiapay paiement mtn moov visa' },
     { titre: 'Toutes nos activités', ou: 'Page', url: 'activites.html', mots: 'liste activites filtres' },
+    { titre: 'Vérifier une attestation', ou: 'Page', url: 'verifier.html', mots: 'verification authenticite authentique numero code qr certificat diplome formation' },
 
     // Les quatre domaines
     { titre: 'Recherche & études de terrain', ou: 'Domaine', url: 'domaine-recherche-terrain.html', mots: 'etudes diagnostics filieres redaction scientifique faisabilite' },

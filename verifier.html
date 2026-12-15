@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier une attestation, Groupe Savoir Plus</title>
+<meta name="description" content="Vérifier l'authenticité d'une attestation de formation délivrée par Groupe Savoir Plus, à partir de son numéro ou de son code QR.">
+<meta name="theme-color" content="#172248">
+<link rel="icon" href="assets/logo/gsp-symbole-512.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vérifier une attestation, Groupe Savoir Plus">
+<meta property="og:description" content="Vérifier l'authenticité d'une attestation de formation délivrée par Groupe Savoir Plus, à partir de son numéro ou de son code QR.">
+<meta property="og:locale" content="fr_BJ">
+<meta property="og:image" content="assets/logo/gsp-logo-1200.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="evite" href="#contenu">Aller au contenu principal</a>
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header class="entete">
+  <div class="cadre entete__barre">
+    <a class="marque" href="index.html" aria-label="Groupe Savoir Plus, accueil">
+      <img src="assets/logo/gsp-logo-sans-devise.svg" alt="Groupe Savoir Plus" width="118" height="58">
+    </a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a class="menu__lien" href="index.html">Accueil</a>
+      <a class="menu__lien" href="index.html#apropos">À propos</a>
+      <a class="menu__lien" href="index.html#services">Domaines</a>
+      <a class="menu__lien" href="activites.html">Activités</a>
+      <a class="menu__lien" href="index.html#actualites">Actualités</a>
+      <a class="menu__lien" href="index.html#recrutement">Rejoindre</a>
+      <a class="menu__lien" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="entete__outils">
+      <a class="outil" href="https://www.linkedin.com/company/groupe-savoir-plus/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a class="outil" href="https://www.facebook.com/share/1BjjaJTPXX/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      <button class="outil" type="button" aria-label="Rechercher sur le site" aria-expanded="false" aria-controls="recherche" data-recherche-ouvrir><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+      <a class="btn btn--nuit" href="don.html">Nous soutenir</a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile" data-burger><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="recherche" id="recherche" hidden>
+    <div class="cadre recherche__dedans">
+      <label class="sr" for="recherche-champ">Rechercher sur le site</label>
+      <input class="recherche__champ" id="recherche-champ" type="search" autocomplete="off" placeholder="Rechercher une page, un domaine, une activité" data-recherche-champ>
+      <button class="recherche__fermer" type="button" aria-label="Fermer la recherche" data-recherche-fermer><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="recherche__resultats" role="listbox" aria-label="Résultats" data-recherche-resultats></div>
+    </div>
+  </div>
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <div class="cadre">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#services">Domaines</a>
+      <a href="activites.html">Activités</a>
+      <a href="index.html#actualites">Actualités</a>
+      <a href="index.html#recrutement">Rejoindre</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="verifier.html">Vérifier une attestation</a>
+      <a class="btn btn--nuit" href="don.html">Nous soutenir</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="bandeau">
+  <div class="cadre bandeau__dedans">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Vérifier une attestation</span>
+    </nav>
+    <p class="main-ecrite">Nos formations</p>
+    <h1>Vérifier une attestation</h1>
+    <p class="bandeau__intro">Saisissez le numéro inscrit sur l'attestation, ou scannez son code QR.</p>
+  </div>
+</section>
+
+<!-- ===================== VÉRIFICATION =====================
+     assets/verifier.js interroge /api/attestation/verifier (fonction Cloudflare),
+     qui lit la base commune sans jamais la modifier. -->
+<section class="svc">
+  <div class="svc__grid">
+    <div>
+      <form class="verif" data-verif novalidate>
+        <label class="champ" for="v-numero"><span>Numéro de l'attestation</span></label>
+        <div class="verif__ligne">
+          <input class="verif__champ" id="v-numero" name="c" type="text" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="v-exemple">
+          <button class="btn btn--or btn--grand" type="submit">Vérifier</button>
+        </div>
+        <p class="verif__exemple" id="v-exemple">Exemple : GSP-ATT-EXC26-7K2QX9MA4T</p>
+      </form>
+      <div class="verif__resultat" data-verif-resultat role="status" aria-live="polite"></div>
+      <div class="verif__aide">
+        <h2 class="svc-aside__title">Où trouver le numéro</h2>
+        <p>En haut à droite de l'attestation. Le code QR, en bas à gauche, ouvre directement la vérification.</p>
+      </div>
+      <noscript><p>La vérification en ligne demande JavaScript. Écrivez-nous à contact@groupesavoirplus.org avec le numéro de l'attestation.</p></noscript>
+    </div>
+
+    <aside class="svc-aside">
+      <div class="svc-help">
+        <h2>Un doute ?</h2>
+        <p>Envoyez-nous le numéro et le nom du titulaire, nous vérifions dans nos registres.</p>
+        <a class="btn btn--nuit" href="mailto:contact@groupesavoirplus.org?subject=V%C3%A9rification%20d%27une%20attestation">Nous écrire</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer class="pied">
+  <div class="cadre pied__haut">
+    <img class="pied__logo" src="assets/logo/gsp-logo-inverse.svg" alt="Groupe Savoir Plus" width="220" height="140">
+    <div class="pied__appel">
+      <p class="pied__titre">Le savoir, c'est le pouvoir</p>
+      <p>Au service du savoir, de la jeunesse et du développement durable.</p>
+      <div class="btns">
+        <a class="btn btn--or" href="index.html#contact">Nous contacter</a>
+        <a class="btn btn--lien" href="don.html">Nous soutenir</a>
+      </div>
+    </div>
+  </div>
+  <div class="cadre pied__grille">
+    <div class="pied__marque">
+      <p>Un monde où les sociétés, résilientes face aux défis environnementaux et socio-économiques, s'engagent collectivement pour un avenir durable.</p>
+      <div class="pied__reseaux">
+        <a href="https://www.linkedin.com/company/groupe-savoir-plus/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.facebook.com/share/1BjjaJTPXX/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h2>Explorer</h2>
+      <a href="index.html">Accueil</a>
+      <a href="index.html#services">Domaines</a>
+      <a href="activites.html">Activités</a>
+      <a href="index.html#actualites">Actualités</a>
+      <a href="verifier.html">Vérifier une attestation</a>
+    </div>
+    <div>
+      <h2>S'impliquer</h2>
+      <a href="index.html#recrutement">Rejoindre</a>
+      <a href="don.html">Nous soutenir</a>
+      <a href="index.html#partenaires">Devenir partenaire</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div>
+      <h2>Nous joindre</h2>
+      <p><a href="mailto:contact@groupesavoirplus.org">contact@groupesavoirplus.org</a></p>
+      <p>Téléphone : <span class="nobr">01 40 03 03 32</span> · <span class="nobr">01 67 86 76 35</span> · <span class="nobr">01 99 82 04 33</span></p>
+      <p><a href="https://wa.me/2290140030332" target="_blank" rel="noopener">WhatsApp, démarrer la conversation</a></p>
+      <p>Abomey-Calavi, Bénin</p>
+    </div>
+  </div>
+  <div class="cadre pied__legal">
+    <span>© <span data-year>2026</span> Groupe Savoir Plus. Tous droits réservés.</span>
+  </div>
+</footer>
+
+<a class="haut-page" href="#" aria-label="Revenir en haut de la page" data-haut><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/verifier.js" defer></script>
+
+</body>
+</html>

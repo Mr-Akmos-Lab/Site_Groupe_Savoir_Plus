@@ -78,3 +78,13 @@
   window.addEventListener('resize', maj);
   maj();
 })();
+
+/* Bouton « retour en haut » : visible après un écran de défilement. */
+(function () {
+  'use strict';
+  var b = document.querySelector('[data-haut]');
+  if (!b) return;
+  function maj() { b.classList.toggle('est-visible', window.scrollY > window.innerHeight * 0.8); }
+  window.addEventListener('scroll', function () { window.requestAnimationFrame(maj); }, { passive: true });
+  maj();
+})();

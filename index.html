@@ -41,7 +41,7 @@
       <a class="outil" href="https://www.linkedin.com/company/groupe-savoir-plus/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
       <a class="outil" href="https://www.facebook.com/share/1BjjaJTPXX/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
       <button class="outil" type="button" aria-label="Rechercher sur le site" aria-expanded="false" aria-controls="recherche" data-recherche-ouvrir><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
-      <a class="btn btn--or" href="don.html">Nous soutenir</a>
+      <a class="btn btn--nuit" href="don.html">Nous soutenir</a>
       <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile" data-burger><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
@@ -62,14 +62,15 @@
       <a href="#actualites">Actualités</a>
       <a href="#recrutement">Rejoindre</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn--or" href="don.html">Nous soutenir</a>
+      <a href="verifier.html">Vérifier une attestation</a>
+      <a class="btn btn--nuit" href="don.html">Nous soutenir</a>
     </div>
   </div>
 </header>
 
 <main id="contenu">
 
-<!-- ===================== ACCUEIL : grande photo, puis le texte sur un panneau bleu nuit qui la chevauche ===================== -->
+<!-- ===================== ACCUEIL : texte à gauche, photo voilée à droite ===================== -->
 <section class="une" id="accueil">
   <div class="une__photos" aria-hidden="true">
     <div class="une__photo"></div>
@@ -83,11 +84,20 @@
       <p class="une__intro">Pour une jeunesse engagée dans la recherche scientifique et un développement par la formation, l'appui aux projets et le partage des savoirs.</p>
       <div class="btns">
         <a class="btn btn--or btn--grand" href="#contact">Contactez-nous</a>
-        <a class="btn btn--clair btn--grand" href="don.html">Nous soutenir</a>
+        <a class="btn btn--lien btn--grand" href="don.html">Nous soutenir</a>
       </div>
     </div>
   </div>
 </section>
+
+<nav class="acces" aria-label="Accès rapide">
+  <ul>
+    <li><a href="domaine-formation.html"><span>Se former</span>Nos formations</a></li>
+    <li><a href="domaine-accompagnement.html"><span>Être accompagné</span>Mentorat des chercheurs</a></li>
+    <li><a href="#actualites"><span>Lire</span>Nos publications</a></li>
+    <li><a href="don.html"><span>Agir</span>Nous soutenir</a></li>
+  </ul>
+</nav>
 
 <!-- ===================== À PROPOS ===================== -->
 <section class="apropos" id="apropos" aria-labelledby="titre-apropos">
@@ -106,7 +116,7 @@
       </div>
       <div>
         <h3>Nos objectifs</h3>
-        <p>Pour y parvenir, GSP s'engage à :</p>
+        <p>Pour y parvenir, GSP s'engage à&nbsp;:</p>
         <ul>
           <li>développer les compétences des étudiants, chercheurs et professionnels ;</li>
           <li>mener des recherches participatives et des études de terrain avec les communautés, la société civile, les institutions publiques et le secteur privé ;</li>
@@ -116,7 +126,7 @@
       </div>
       <div>
         <h3>Nos domaines d'action</h3>
-        <p>Une approche interdisciplinaire, en collaboration étroite avec les acteurs locaux :</p>
+        <p>Une approche interdisciplinaire, en collaboration étroite avec les acteurs locaux&nbsp;:</p>
         <ul>
           <li>adaptation et atténuation des changements climatiques ;</li>
           <li>gestion durable des ressources naturelles ;</li>
@@ -154,10 +164,10 @@
       <p>Quatre domaines complémentaires, de la formation des chercheurs à la diffusion des résultats, pour que la recherche serve celles et ceux qui en ont besoin.</p>
     </div>
     <ul class="domaines__grille">
-      <li><a class="domaine" href="domaine-recherche-terrain.html"><span class="domaine__photo"><img src="assets/act-haies-vives-sakete.jpg" alt="" loading="lazy" decoding="async"><span class="domaine__pastille">01</span></span><span class="domaine__corps"><h3>Recherche &amp; études de terrain</h3><span class="domaine__texte">Recherches participatives et études menées avec les communautés, la société civile, les institutions publiques et le secteur privé.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
-      <li><a class="domaine" href="domaine-accompagnement.html"><span class="domaine__photo"><img src="assets/act-relais-universitaires.jpg" alt="" loading="lazy" decoding="async"><span class="domaine__pastille">02</span></span><span class="domaine__corps"><h3>Accompagnement &amp; mentorat</h3><span class="domaine__texte">Orientation dans le choix des sujets, appui méthodologique et suivi des étudiants, doctorants et jeunes chercheurs.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
-      <li><a class="domaine" href="domaine-valorisation-diffusion.html"><span class="domaine__photo"><img src="assets/act-fresque-desertification.jpg" alt="" loading="lazy" decoding="async"><span class="domaine__pastille">03</span></span><span class="domaine__corps"><h3>Valorisation &amp; diffusion</h3><span class="domaine__texte">Ateliers, Rendez-vous Scientifique, webinaires et actions de sensibilisation pour rendre les résultats utiles sur le terrain.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
-      <li><a class="domaine" href="domaine-formation.html"><span class="domaine__photo"><img src="assets/act-nvivo.jpg" alt="" loading="lazy" decoding="async"><span class="domaine__pastille">04</span></span><span class="domaine__corps"><h3>Formation &amp; renforcement des capacités</h3><span class="domaine__texte">Méthodologie de recherche, analyse de données (R, STATA, SPSS, NVivo, QGIS), collecte numérique et cartographie, en présentiel comme en ligne.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+      <li><a class="domaine" href="domaine-recherche-terrain.html"><span class="domaine__photo"><img src="assets/act-haies-vives-sakete.jpg" alt="" loading="lazy" decoding="async"></span><span class="domaine__corps"><h3>Recherche &amp; études de terrain</h3><span class="domaine__texte">Recherches participatives et études menées avec les communautés, la société civile, les institutions publiques et le secteur privé.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+      <li><a class="domaine" href="domaine-accompagnement.html"><span class="domaine__photo"><img src="assets/act-relais-universitaires.jpg" alt="" loading="lazy" decoding="async"></span><span class="domaine__corps"><h3>Accompagnement &amp; mentorat</h3><span class="domaine__texte">Orientation dans le choix des sujets, appui méthodologique et suivi des étudiants, doctorants et jeunes chercheurs.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+      <li><a class="domaine" href="domaine-valorisation-diffusion.html"><span class="domaine__photo"><img src="assets/act-fresque-desertification.jpg" alt="" loading="lazy" decoding="async"></span><span class="domaine__corps"><h3>Valorisation &amp; diffusion</h3><span class="domaine__texte">Ateliers, Rendez-vous Scientifique, webinaires et actions de sensibilisation pour rendre les résultats utiles sur le terrain.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+      <li><a class="domaine" href="domaine-formation.html"><span class="domaine__photo"><img src="assets/act-nvivo.jpg" alt="" loading="lazy" decoding="async"></span><span class="domaine__corps"><h3>Formation &amp; renforcement des capacités</h3><span class="domaine__texte">Méthodologie de recherche, analyse de données (R, STATA, SPSS, NVivo, QGIS), collecte numérique et cartographie, en présentiel comme en ligne.</span><span class="domaine__lien">Découvrir <svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
     </ul>
   </div>
 </section>
@@ -307,7 +317,7 @@
         <p>Étudiants, professionnels ou bénévoles, mettez vos compétences au service du savoir et du développement.</p>
         <p><strong>Votre rôle.</strong> Stagiaire, formateur ou bénévole : rejoignez-nous pour former, évaluer et porter nos projets sur le terrain.</p>
         <p>Candidature spontanée ? Envoyez-nous votre CV et votre motivation.</p>
-        <a class="btn btn--or" href="mailto:contact@groupesavoirplus.org?subject=Candidature%20spontan%C3%A9e">Envoyer ma candidature</a>
+        <a class="btn btn--blanc" href="mailto:contact@groupesavoirplus.org?subject=Candidature%20spontan%C3%A9e">Envoyer ma candidature</a>
       </div>
     </div>
     <div class="appel">
@@ -362,7 +372,7 @@
       <p>Au service du savoir, de la jeunesse et du développement durable.</p>
       <div class="btns">
         <a class="btn btn--or" href="#contact">Nous contacter</a>
-        <a class="btn btn--clair" href="don.html">Nous soutenir</a>
+        <a class="btn btn--lien" href="don.html">Nous soutenir</a>
       </div>
     </div>
   </div>
@@ -380,6 +390,7 @@
       <a href="#services">Domaines</a>
       <a href="activites.html">Activités</a>
       <a href="#actualites">Actualités</a>
+      <a href="verifier.html">Vérifier une attestation</a>
     </div>
     <div>
       <h2>S'impliquer</h2>
@@ -400,6 +411,8 @@
     <span>© <span data-year>2026</span> Groupe Savoir Plus. Tous droits réservés.</span>
   </div>
 </footer>
+
+<a class="haut-page" href="#" aria-label="Revenir en haut de la page" data-haut><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
 
 <script src="assets/app.js" defer></script>
 <script src="assets/site.js" defer></script>
