@@ -42,7 +42,7 @@
       ['Formation', v.formation],
       [v.fin && v.fin !== v.debut ? 'Période' : 'Date', v.debut ? (v.fin && v.fin !== v.debut ? 'du ' + jour(v.debut) + ' au ' + jour(v.fin) : jour(v.debut)) : ''],
       ['Délivrée le', jour(v.delivree_le)],
-      ['Numéro d\'ordre', v.numero]
+      ['Numéro', v.numero]
     ].forEach(function (l) {
       if (!l[1]) return;
       var d = el('div');
@@ -50,9 +50,7 @@
       d.appendChild(el('dd', l[1]));
       dl.appendChild(d);
     });
-    var suite = [el('h2', 'Attestation authentique'), dl];
-    if (v.initiales) suite.push(el('p', 'Avec le numéro d\'ordre, seules les initiales sont affichées. Le numéro complet, en haut à droite de l\'attestation, donne le nom.'));
-    sortie.replaceChildren.apply(sortie, suite);
+    sortie.replaceChildren(el('h2', 'Attestation authentique'), dl);
   }
 
   function verifier() {

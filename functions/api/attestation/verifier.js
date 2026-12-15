@@ -5,13 +5,10 @@
 // Seules les attestations de l'organisateur « ong » sont consultées. Téléphone, e-mail et code
 // personnel du participant ne sont jamais lus.
 //
-// Deux numéros sont acceptés, avec ou sans tirets, espaces ou barres :
-//  - GSP-ATT-EXC26-7K2QX9MA4T, imprimé sur l'attestation et dans son code QR (impossible à deviner) :
-//    le nom complet est affiché ;
-//  - GSP/ATT/2026/217, numéro d'ordre de l'ONG : ces numéros se suivent, donc seules les initiales sont
-//    renvoyées, pour que personne ne puisse relever la liste des participants en les essayant un à un.
+// Numéro accepté : celui qui est imprimé sur l'attestation et dans son code QR, au même format que GSP Lab
+// (GSP-ATT-EXC26-7K2QX9MA4T), avec ou sans tirets et espaces. Il est impossible à deviner.
 
-const CHAMPS = `prenom, nom, formation_titre, format, date_debut, date_fin, attestation_le, maj_le, numero, mention,
+const CHAMPS = `prenom, nom, formation_titre, format, date_debut, date_fin, attestation_le, maj_le, mention,
   statut, montant_confirme, paye, competences, attestation_statut`;
 
 const json = (corps, status = 200) => new Response(JSON.stringify(corps), {
@@ -19,16 +16,13 @@ const json = (corps, status = 200) => new Response(JSON.stringify(corps), {
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
 });
 
-/* numéro saisi → { colonne, valeur, parOrdre }, ou null s'il n'a pas la forme d'un numéro d'attestation */
+/* numéro saisi → numéro tel qu'il est enregistré, ou '' s'il n'a pas la forme d'un numéro d'attestation */
 export function lireNumero(saisie) {
-  const c = String(saisie || '').slice(0, 80).toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const ordre = c.match(/^GSPATT(20\d{2})(\d{1,5})$/);
-  if (ordre) return { colonne: 'numero', valeur: `GSP/ATT/${ordre[1]}/${String(Number(ordre[2])).padStart(3, '0')}`, parOrdre: true };
-  const imprime = c.match(/^GSPATT([A-Z0-9]{2,7})([A-Z0-9]{10})$/);
-  if (!imprime) return null;
+  const m = String(saisie || '').slice(0, 80).toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^GSPATT([A-Z0-9]{2,7})([A-Z0-9]{10})$/);
+  if (!m) return '';
   /* les lettres O, I et L n'existent pas dans le code : ce sont des chiffres mal lus */
-  const code = imprime[2].replace(/O/g, '0').replace(/[IL]/g, '1');
-  return /U/.test(code) ? null : { colonne: 'verif', valeur: `GSP-ATT-${imprime[1]}-${code}`, parOrdre: false };
+  const code = m[2].replace(/O/g, '0').replace(/[IL]/g, '1');
+  return /U/.test(code) ? '' : `GSP-ATT-${m[1]}-${code}`;
 }
 
 /* même règle que etat() de GSP Lab (lib/inscriptions.js) : inscription active, montant confirmé et réglé, formation validée */
@@ -39,7 +33,6 @@ export function etape(i) {
 }
 
 const mention = (i) => (i.format === 'Webinaire' ? 'participation' : i.mention === 'reussite' ? 'reussite' : 'formation');
-const initiales = (t) => String(t || '').trim().split(/[\s-]+/).filter(Boolean).map((m) => m[0].toUpperCase() + '.').join(' ');
 
 export async function onRequestGet({ request, env }) {
   const n = lireNumero(new URL(request.url).searchParams.get('c'));
@@ -48,8 +41,8 @@ export async function onRequestGet({ request, env }) {
 
   let i;
   try {
-    i = await env.DB.prepare(`SELECT ${CHAMPS} FROM inscriptions WHERE ${n.colonne} = ? AND organisateur = 'ong' AND COALESCE(type, '') <> 'prestation'`)
-      .bind(n.valeur).first();
+    i = await env.DB.prepare(`SELECT ${CHAMPS} FROM inscriptions WHERE verif = ? AND organisateur = 'ong' AND COALESCE(type, '') <> 'prestation'`)
+      .bind(n).first();
   } catch (e) {
     console.error('verifier', e && e.message);
     return json({ valide: false, motif: 'indisponible' }, 424);
@@ -61,12 +54,11 @@ export async function onRequestGet({ request, env }) {
   return json({
     valide: true,
     mention: mention(i),
-    titulaire: n.parOrdre ? `${initiales(i.prenom)} ${initiales(i.nom)}`.trim() : `${i.prenom || ''} ${i.nom || ''}`.trim(),
-    initiales: n.parOrdre,
+    titulaire: `${i.prenom || ''} ${i.nom || ''}`.trim(),
     formation: i.formation_titre || '',
     debut: i.date_debut || '',
     fin: i.date_fin || '',
     delivree_le: i.attestation_le || String(i.maj_le || '').slice(0, 10),
-    numero: i.numero || '',
+    numero: n,
   });
 }
