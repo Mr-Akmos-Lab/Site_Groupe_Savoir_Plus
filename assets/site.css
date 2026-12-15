@@ -206,6 +206,11 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
 .projet__type { font-family: var(--main); font-weight: 600; font-size: 24px; line-height: 1; color: var(--or); }
 .projet h3 { color: #fff; font-size: 28px; }
 .projet p:not(.projet__type) { color: rgba(255, 255, 255, .8); font-size: 16px; }
+/* Lien vers le site du projet : toute la carte est cliquable */
+.projet { position: relative; }
+.projet__lien { align-self: flex-start; margin-top: 8px; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.projet__lien::after { content: ""; position: absolute; inset: 0; border-radius: var(--coin); }
+.projet__lien:focus-visible { outline: none; } .projet__lien:focus-visible::after { outline: 2px solid var(--or); outline-offset: 3px; }
 
 /* ---------- Publications LinkedIn : liste, petite photo à droite ---------- */
 .publications { padding-block: 112px; }
