@@ -86,7 +86,7 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
 /* ---------- En-tête ---------- */
 .entete { position: sticky; top: 0; z-index: 60; background: #FFFDF7; border-bottom: 1px solid #ECE8DD; }
 .entete__barre { display: flex; align-items: center; gap: 32px; min-height: 84px; }
-.marque img { height: 58px; width: auto; }
+.marque img { height: 62px; width: auto; }
 .menu { display: flex; align-items: center; gap: 2px; margin: 0 auto; background: var(--nuit); padding: 6px; border-radius: 999px; }
 .menu__lien { padding: 9px 16px; font-size: 15.5px; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; border-radius: 999px; transition: background-color .2s var(--ease), color .2s var(--ease); }
 .menu__lien:hover { background: rgba(255, 255, 255, .1); color: #fff; }
@@ -116,9 +116,9 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
 .recherche__vide { color: var(--gris); padding: 8px 0; }
 
 /* ---------- Accueil : texte sur fond crème à gauche, photo voilée à droite ---------- */
-.une { display: grid; grid-template-columns: minmax(var(--gout), 1fr) minmax(0, 588px) minmax(0, 588px) minmax(var(--gout), 1fr); align-items: center; padding-block: 72px 80px; background: var(--creme); }
+.une { display: grid; grid-template-columns: minmax(var(--gout), 1fr) minmax(0, 588px) minmax(0, 588px) minmax(var(--gout), 1fr); align-items: center; padding-block: clamp(20px, 9vh - 34px, 72px) clamp(24px, 9.5vh - 34px, 80px); background: var(--creme); }
 .une .cadre { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: 0 56px 0 0; }
-.une__photos { position: relative; grid-column: 3; grid-row: 1; height: 520px; overflow: hidden; border-radius: var(--coin); background: var(--nuit-2); }
+.une__photos { position: relative; grid-column: 3; grid-row: 1; height: clamp(360px, calc(100vh - 290px), 520px); overflow: hidden; border-radius: var(--coin); background: var(--nuit-2); }
 .une__photo { position: absolute; inset: 0; background: url(accueil-hero.jpg) center 35% / cover no-repeat; }
 .une__photo--2 { background-image: url(accueil-hero-2.jpg); opacity: 0; animation: fondu-2 24s ease-in-out infinite; }
 .une__photo--3 { background-image: url(accueil-hero-3.jpg); opacity: 0; animation: fondu-3 24s ease-in-out infinite; }
@@ -132,7 +132,7 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
 
 /* Accès rapide : quatre entrées directes sous l'accueil */
 .acces { background: var(--nuit); }
-.acces ul { list-style: none; max-width: var(--max); margin: 0 auto; padding: 0 var(--gout); display: grid; grid-template-columns: repeat(4, 1fr); }
+.acces ul { list-style: none; max-width: var(--max); margin: 0 auto; padding: 0 var(--gout); display: grid; grid-template-columns: repeat(5, 1fr); }
 .acces a { display: block; height: 100%; padding: 26px 24px; color: #fff; text-decoration: none; border-left: 1px solid rgba(255, 255, 255, .14); font-weight: 600; font-size: 16px; }
 .acces li:first-child a { border-left: 0; padding-left: 0; }
 .acces a span { display: block; font-family: var(--serif); font-size: 15px; color: var(--or); margin-bottom: 4px; }
@@ -429,7 +429,6 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
   .burger { display: inline-flex; }
   .entete__outils { margin-left: auto; }
   .une .cadre { padding-right: 36px; }
-  .une__photos { height: 440px; }
   .apropos__tete { grid-template-columns: 1fr; }
   .apropos__phrase { grid-column: 1; grid-row: auto; }
   .trois { grid-template-columns: 1fr; gap: 40px; }
@@ -459,11 +458,13 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
   .acces a { padding: 20px 16px; }
   .acces li:nth-child(3) a { border-left: 0; padding-left: 0; }
   .acces li:nth-child(n+3) a { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .acces li:nth-child(5) { grid-column: 1 / -1; }
+  .acces li:nth-child(5) a { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
   .entete__outils .btn { display: none; }
-  .marque img { height: 48px; }
+  .marque img { height: 52px; }
   .une__photos { height: 260px; }
   .une .btns .btn { width: 100%; }
   .resultats { padding-block: 64px; }
