@@ -1,0 +1,39 @@
+/* PROPOSITION (non publiée) : inspirée d'Elsevier, Nature, Wellcome, Gates. */
+/* Accueil en deux colonnes, comme Elsevier : texte sur fond clair, photo à droite. */
+.une { padding-bottom: 0; background: var(--creme); }
+.une { display: grid; grid-template-columns: minmax(var(--gout), 1fr) minmax(0, 620px) minmax(0, 620px) minmax(var(--gout), 1fr); align-items: center; padding-block: 72px 80px; }
+.une .cadre { grid-column: 2; grid-row: 1; max-width: none; padding: 0 56px 0 0; margin: 0; }
+.une__photos { grid-column: 3; grid-row: 1; height: 520px; min-height: 0; border-radius: 6px; }
+.une__photos::after { background: rgba(23, 34, 72, .5); }
+.une__panneau { margin-top: 0; max-width: none; background: none; color: var(--nuit); padding: 0; }
+.une h1 { color: var(--nuit); font-size: clamp(46px, 5.4vw, 80px); }
+.une__intro { color: #3B4256; }
+.une .btn--clair { color: var(--nuit); border-color: var(--nuit); background: transparent; }
+/* Bande d'accès rapide sous l'accueil, comme Elsevier : quatre entrées directes. */
+.acces { background: var(--nuit); }
+.acces ul { list-style: none; margin: 0 auto; padding: 0 var(--gout); max-width: var(--max); display: grid; grid-template-columns: repeat(4, 1fr); }
+.acces a { display: block; padding: 26px 24px; color: #fff; text-decoration: none; border-left: 1px solid rgba(255,255,255,.14); font-weight: 600; font-size: 16px; }
+.acces li:first-child a { border-left: 0; padding-left: 0; }
+.acces a span { display: block; font-family: var(--serif); font-size: 15px; color: var(--or); margin-bottom: 4px; }
+.acces a:hover { background: var(--nuit-3); }
+/* Domaines : cartes claires à filet or, comme Wellcome. */
+.domaine { background: #fff; color: var(--nuit); border: 1px solid #E6E1D3; border-top: 4px solid var(--or); border-radius: 4px; }
+.domaine:hover { color: var(--nuit); box-shadow: 0 12px 28px rgba(15,23,51,.10); }
+.domaine h3 { color: var(--nuit); }
+.domaine__texte { color: #4A5168; }
+.domaine__lien { color: var(--or-texte); }
+/* Actualités en liste, comme Nature : date, type, titre, petite photo à droite. */
+.nouvelles { grid-template-columns: 1fr; }
+.nouvelle { grid-template-columns: 1fr 200px; padding: 26px 0; }
+.nouvelle__photo { order: 2; aspect-ratio: 4 / 3; border-radius: 4px; }
+.nouvelle__titre { font-size: 22px; }
+.nouvelle .etiquettes { order: -1; }
+.nouvelle .etiquettes span { background: none; padding: 0; border-radius: 0; color: var(--or-texte); text-transform: none; }
+@media (max-width: 900px) {
+  .une { grid-template-columns: var(--gout) 1fr var(--gout); padding-block: 0 48px; }
+  .une__photos { grid-column: 1 / -1; grid-row: 1; height: 260px; border-radius: 0; }
+  .une .cadre { grid-column: 2; grid-row: 2; padding: 32px 0 0; }
+  .acces ul { grid-template-columns: 1fr 1fr; }
+  .acces li:nth-child(3) a { border-left: 0; padding-left: 0; }
+  .nouvelle { grid-template-columns: 1fr 96px; }
+}
