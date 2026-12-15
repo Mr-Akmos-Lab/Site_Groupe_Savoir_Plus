@@ -37,3 +37,49 @@
   .acces li:nth-child(3) a { border-left: 0; padding-left: 0; }
   .nouvelle { grid-template-columns: 1fr 96px; }
 }
+
+/* ===== v2 : règles tirées d'Elsevier et Nature (couleurs à un seul rôle, traits fins, deux formes) ===== */
+/* Rôles : bleu nuit = texte et liens ; gris = secondaire ; or = UNE action pleine par écran et les repères. */
+:root { --gris-doux: #6B7185; --trait: #E3DFD4; }
+/* En-tête : le bouton devient bleu nuit, l'or est réservé à l'action principale de la page. */
+.entete .btn--or { background: var(--nuit); color: #fff; }
+.entete .btn--or:hover { background: var(--nuit-3); color: #fff; }
+/* Accueil : un seul bouton plein ; le second devient un lien souligné. */
+.une .btn--clair { box-shadow: none; padding-inline: 8px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.une .btn--clair:hover { background: none; color: var(--nuit); text-decoration-thickness: 2px; }
+/* Liens dans le texte : bleu nuit, soulignement fin. */
+main p a:not(.btn), .trois a { color: var(--nuit); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* Deux formes seulement : pilule pour les boutons, rectangle à coins de 8 px pour les cadres. */
+.domaine, .nouvelle__photo, .svc-aside__box, .svc-help, .svc-cta { border-radius: 8px; }
+/* Domaines : plus de pastilles 01 à 04 sur les photos. */
+.domaine__pastille { display: none; }
+/* Résultats : filets fins. */
+.resultats__liste > div { border-left-width: 1px; }
+/* Pied de page : bouton « retour en haut » à simple contour or (action secondaire). */
+.haut-page { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--or); border-radius: 8px; color: var(--or); background: var(--nuit); }
+.haut-page:hover { background: var(--or); color: var(--nuit); }
+.pied a:not(.btn) { color: rgba(255,255,255,.72); }
+.pied a:not(.btn):hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.pied__reseaux a:hover { background: rgba(255,255,255,.16); color: #fff !important; }
+
+/* Pages domaines : volet « sommaire » comme Elsevier, sans cadre. */
+.svc-aside__box { background: none; padding: 0; }
+.svc-aside__title { font-family: var(--sans); font-size: 16px; font-weight: 800; color: var(--nuit); margin-bottom: 18px; }
+.svc-nav a { grid-template-columns: 1fr; padding: 12px 0 12px 20px; border-top: 0; border-left: 3px solid transparent; color: var(--gris-doux); font-weight: 500; }
+.svc-nav a:hover { color: var(--nuit); }
+.svc-nav a[aria-current] { color: var(--nuit); font-weight: 700; border-left-color: var(--or); }
+.svc-nav .num { display: none; }
+/* Bloc d'aide : crème, un seul bouton or, le téléphone en lien. */
+.svc-help { background: var(--creme); color: var(--encre); }
+.svc-help h2 { color: var(--nuit); font-size: 24px; }
+.svc-help .btn--clair { box-shadow: none; color: var(--nuit); width: auto; padding-inline: 0; justify-content: flex-start; text-decoration: underline; text-underline-offset: 4px; }
+.svc-help .btn--clair:hover { background: none; }
+/* Appel en bas de colonne : crème au lieu du grand aplat or. */
+.svc-cta { background: var(--creme); }
+.svc-cta .btn--or { background: var(--or); color: var(--nuit); }
+.svc-cta .btn--or:hover { background: var(--or-survol); color: var(--nuit); }
+/* Liste « Ce que nous menons » : puces or rondes au lieu des numéros. */
+.check-list li { grid-template-columns: 28px 1fr; }
+.check-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--or); align-self: center; }
+.pied .btn--clair { box-shadow: none; padding-inline: 8px; text-decoration: underline; text-underline-offset: 5px; }
+.pied .btn--clair:hover { background: none; color: #fff; }
