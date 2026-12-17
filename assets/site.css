@@ -503,3 +503,25 @@ main p a:not(.btn) { color: var(--nuit); text-decoration: underline; text-decora
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .une__photo--2, .une__photo--3 { opacity: 0; }
 }
+
+/* ---------- prochaines formations et équipe (assets/contenus.js) ---------- */
+.sessions, .equipe { padding-block: 88px; }
+.sessions { background: var(--creme); }
+.sessions__liste, .equipe__liste { list-style: none; padding: 0; margin: 0; }
+.session { display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: center; padding: 26px 0; border-top: 1px solid var(--filet); }
+.session h3 { margin: 4px 0 6px; font-size: 24px; }
+.session__date { margin: 0; font-weight: 700; color: var(--or-texte); }
+.session__info { margin: 0; color: var(--gris); }
+.equipe__liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
+.membre h3 { margin: 16px 0 4px; font-size: 20px; }
+.membre p { margin: 0 0 8px; color: var(--gris); font-size: 16px; }
+.membre .membre__poste { color: var(--nuit); font-weight: 700; }
+.membre__photo { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--coin); overflow: hidden; background: var(--creme); color: var(--nuit); font-family: var(--serif); font-size: 44px; }
+.membre__photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1000px) { .equipe__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .sessions, .equipe { padding-block: 56px; }
+  .session { grid-template-columns: 1fr; }
+  .session .btn { justify-self: start; }
+  .equipe__liste { gap: 28px 18px; }
+}

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -175,6 +175,14 @@
   </div>
 </section>
 
+<!-- ===================== SESSIONS OUVERTES (remplies par assets/contenus.js, cachées s'il n'y en a pas) ===================== -->
+<section class="sessions" id="sessions" data-sessions aria-labelledby="titre-sessions" hidden>
+  <div class="cadre">
+    <div class="tete"><h2 id="titre-sessions">Prochaines formations</h2><p>Les inscriptions sont ouvertes.</p></div>
+    <ul class="sessions__liste"></ul>
+  </div>
+</section>
+
 <!-- ===================== ACTIVITÉS : bande défilante à flèches ===================== -->
 <section class="activites" id="activites" aria-labelledby="titre-activites">
   <div class="cadre">
@@ -248,7 +256,7 @@
       </div>
       <a class="btn btn--nuit" href="https://www.linkedin.com/company/groupe-savoir-plus/" target="_blank" rel="noopener">Suivre sur LinkedIn</a>
     </div>
-    <ul class="nouvelles">
+    <ul class="nouvelles" data-actualites>
       <li><a class="nouvelle" href="https://www.linkedin.com/feed/update/urn:li:activity:7473279260997275648" target="_blank" rel="noopener">
         <span class="nouvelle__photo"><img src="assets/act-nvivo.jpg" alt="" loading="lazy" decoding="async"></span>
         <span class="nouvelle__texte">
@@ -286,6 +294,14 @@
         </span>
       </a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ===================== ÉQUIPE (remplie par assets/contenus.js, cachée tant qu'elle est vide) ===================== -->
+<section class="equipe" id="equipe" data-equipe aria-labelledby="titre-equipe" hidden>
+  <div class="cadre">
+    <div class="tete"><h2 id="titre-equipe">Notre équipe</h2></div>
+    <ul class="equipe__liste"></ul>
   </div>
 </section>
 
@@ -420,5 +436,6 @@
 
 <script src="assets/app.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script src="assets/contenus.js" defer></script>
 </body>
 </html>

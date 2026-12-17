@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=4">
 
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -84,6 +84,14 @@
     <p class="main-ecrite">Renforcement des capacités</p>
     <h1>Formation &amp; renforcement des capacités</h1>
     <p class="bandeau__intro">Nous formons étudiants, chercheurs, professionnels et communautés aux outils et méthodes de la recherche appliquée en présentiel comme en ligne.</p>
+  </div>
+</section>
+
+<!-- ===================== SESSIONS OUVERTES (remplies par assets/contenus.js, cachées s'il n'y en a pas) ===================== -->
+<section class="sessions" id="sessions" data-sessions aria-labelledby="titre-sessions" hidden>
+  <div class="cadre">
+    <div class="tete"><h2 id="titre-sessions">Prochaines formations</h2><p>Les inscriptions sont ouvertes.</p></div>
+    <ul class="sessions__liste"></ul>
   </div>
 </section>
 
@@ -195,6 +203,7 @@
 
 <script src="assets/app.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script src="assets/contenus.js" defer></script>
 
 </body>
 </html>
